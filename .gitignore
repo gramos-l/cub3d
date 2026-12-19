@@ -1,0 +1,21 @@
+# build
+cub3D
+obj/
+*.o
+*.a
+
+# os
+.DS_Store
+
+# local tooling and working notes (not part of the deliverable)
+normi
+SESION.md
+Cub3D Documentation - Cub3D.html
+Cub3D Documentation - Cub3D_files/
+
+# bundled minilibx copies shipped with the subject
+# (lib/ holds the ones the Makefile actually builds)
+subject/
+
+# study material (not part of the deliverable)
+material_de_estudio/
