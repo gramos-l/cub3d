@@ -16,6 +16,3 @@ Cub3D Documentation - Cub3D_files/
 # bundled minilibx copies shipped with the subject
 # (lib/ holds the ones the Makefile actually builds)
 subject/
-
-# study material (not part of the deliverable)
-material_de_estudio/

@@ -1,0 +1,2170 @@
+<title>cub3D — Guía de estudio y defensa</title>
+
+<style>
+:root {
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  --font-serif: Charter, "Bitstream Charter", "Iowan Old Style", "Source Serif Pro", Georgia, serif;
+
+  --bg:        #E7EBEE;
+  --surface:   #FFFFFF;
+  --surface-2: #F1F4F6;
+  --ink:       #0F1519;
+  --ink-2:     #2C3A44;
+  --muted:     #5B6C79;
+  --rule:      #CBD4DB;
+  --rule-soft: #DDE4E9;
+  --accent:    #B4520A;
+  --accent-hot:#DC6400;
+  --accent-2:  #2A63AC;
+  --good:      #1F7A4D;
+  --grid-line: rgba(15, 21, 25, 0.045);
+  --tint:      rgba(220, 100, 0, 0.06);
+  --tint-2:    rgba(42, 99, 172, 0.06);
+
+  --n-tex: #B03A2E;
+  --s-tex: #2E6DB0;
+  --w-tex: #2EB05A;
+  --e-tex: #C9A227;
+
+  --step: 1.5rem;
+  --measure: 68ch;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #0E1216;
+    --surface:   #151C22;
+    --surface-2: #1A222A;
+    --ink:       #E3E9EE;
+    --ink-2:     #BFCAD3;
+    --muted:     #8896A2;
+    --rule:      #253039;
+    --rule-soft: #1E262E;
+    --accent:    #FF8F45;
+    --accent-hot:#FF8F45;
+    --accent-2:  #79ADEA;
+    --good:      #4FBF88;
+    --grid-line: rgba(227, 233, 238, 0.05);
+    --tint:      rgba(255, 143, 69, 0.08);
+    --tint-2:    rgba(121, 173, 234, 0.08);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg:        #0E1216;
+  --surface:   #151C22;
+  --surface-2: #1A222A;
+  --ink:       #E3E9EE;
+  --ink-2:     #BFCAD3;
+  --muted:     #8896A2;
+  --rule:      #253039;
+  --rule-soft: #1E262E;
+  --accent:    #FF8F45;
+  --accent-hot:#FF8F45;
+  --accent-2:  #79ADEA;
+  --good:      #4FBF88;
+  --grid-line: rgba(227, 233, 238, 0.05);
+  --tint:      rgba(255, 143, 69, 0.08);
+  --tint-2:    rgba(121, 173, 234, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px, 32px 32px;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--accent-hot); color: #fff; }
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--accent-hot); }
+
+:focus-visible { outline: 2px solid var(--accent-hot); outline-offset: 3px; border-radius: 2px; }
+
+/* ---------- shell ---------- */
+
+.shell {
+  display: grid;
+  grid-template-columns: 268px minmax(0, 1fr);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.rail {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 2.5rem 1.75rem 3rem 1.25rem;
+  border-right: 1px solid var(--rule);
+}
+
+.brand { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 1.75rem; }
+.brand-name {
+  font-family: var(--font-mono);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.rail nav { display: flex; flex-direction: column; gap: 1.35rem; }
+.nav-group { display: flex; flex-direction: column; gap: 0.1rem; }
+.nav-title {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+.rail a {
+  font-family: var(--font-mono);
+  font-size: 0.78125rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+  text-decoration: none;
+  padding: 0.3rem 0.5rem;
+  border-left: 2px solid transparent;
+  margin-left: -0.5rem;
+}
+.rail a:hover { color: var(--ink); background: var(--surface-2); }
+.rail a.active { color: var(--accent); border-left-color: var(--accent-hot); background: var(--surface-2); }
+
+.main { padding: 2.5rem 3rem 6rem; min-width: 0; }
+
+/* ---------- tipografía ---------- */
+
+h1, h2, h3, h4 {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  color: var(--ink);
+  margin: 0;
+}
+h1 { font-size: 2.4rem; line-height: 1.08; }
+h2 { font-size: 1.5rem; line-height: 1.2; }
+h3 { font-size: 1.0625rem; line-height: 1.35; }
+h4 { font-size: 0.9375rem; }
+
+p { margin: 0; max-width: var(--measure); }
+.main ul, .main ol { margin: 0; padding-left: 1.25rem; max-width: var(--measure); }
+.main li { margin-bottom: 0.45rem; }
+.main li::marker { color: var(--muted); }
+
+section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--step);
+  padding-top: 3.5rem;
+  scroll-margin-top: 1.5rem;
+}
+.sec-head { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.lede { font-size: 1.1875rem; line-height: 1.55; color: var(--ink-2); }
+
+.note {
+  border-left: 2px solid var(--accent-hot);
+  padding: 0.15rem 0 0.15rem 1rem;
+  color: var(--ink-2);
+  max-width: var(--measure);
+}
+.note strong { color: var(--ink); }
+
+/* caja de definición de término */
+.concepto {
+  background: var(--tint);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-width: var(--measure);
+}
+.concepto .k {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.concepto p { font-size: 0.9375rem; line-height: 1.55; color: var(--ink-2); }
+.concepto b { color: var(--ink); }
+.concepto.aviso { border-color: var(--accent-hot); background: transparent; }
+.concepto.aviso .k { color: var(--accent-hot); }
+
+/* traducción de un bloque de código a lenguaje llano */
+.traduccion {
+  border-left: 2px solid var(--accent-2);
+  background: var(--tint-2);
+  padding: 0.8rem 1rem;
+  border-radius: 0 4px 4px 0;
+  max-width: var(--measure);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.traduccion .k {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  margin-bottom: 0.35rem;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--surface-2);
+  border: 1px solid var(--rule-soft);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+pre {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+}
+pre code { background: none; border: none; padding: 0; font-size: 0.8125rem; line-height: 1.7; color: var(--ink-2); }
+.cm { color: var(--muted); }
+.kw { color: var(--accent); }
+.st { color: var(--accent-2); }
+
+/* pasos numerados: sólo donde el orden es información real */
+.pasos { display: flex; flex-direction: column; gap: 0; counter-reset: paso; max-width: var(--measure); }
+.paso {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  gap: 0 0.9rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.paso:last-child { border-bottom: none; }
+.paso::before {
+  counter-increment: paso;
+  content: counter(paso, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+  padding-top: 0.2rem;
+  font-variant-numeric: tabular-nums;
+}
+.paso h4 { margin-bottom: 0.25rem; }
+.paso p { font-size: 0.9375rem; color: var(--ink-2); line-height: 1.55; }
+.paso code { font-size: 0.8125em; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.card { background: var(--surface); padding: 1.1rem 1.15rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.card p { font-size: 0.9375rem; color: var(--muted); line-height: 1.5; }
+
+.scroller { overflow-x: auto; border: 1px solid var(--rule); border-radius: 4px; }
+table { border-collapse: collapse; width: 100%; background: var(--surface); font-size: 0.875rem; }
+th, td { text-align: left; padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--rule-soft); vertical-align: top; }
+th {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+  white-space: nowrap;
+  border-bottom-color: var(--rule);
+}
+tr:last-child td { border-bottom: none; }
+td code { white-space: nowrap; }
+td.num, td.mono { font-variant-numeric: tabular-nums; font-family: var(--font-mono); font-size: 0.8125rem; }
+td.num { color: var(--muted); }
+tr.hit td { background: var(--tint); }
+tr.hit td:first-child { box-shadow: inset 2px 0 0 var(--accent-hot); }
+
+/* banco de preguntas */
+.qa { display: flex; flex-direction: column; gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+details {
+  background: var(--surface);
+  padding: 0;
+}
+details summary {
+  cursor: pointer;
+  padding: 0.85rem 1.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink);
+  list-style: none;
+  display: flex;
+  gap: 0.7rem;
+  align-items: baseline;
+}
+details summary::-webkit-details-marker { display: none; }
+details summary::before {
+  content: "+";
+  color: var(--accent);
+  font-weight: 700;
+  flex: none;
+  width: 0.8rem;
+}
+details[open] summary::before { content: "−"; }
+details summary:hover { background: var(--surface-2); }
+.qa-body {
+  padding: 0 1.15rem 1.1rem 2.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.qa-body p { max-width: 62ch; }
+.qa-body pre { font-size: 0.9em; }
+
+figure { margin: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+figcaption { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); line-height: 1.5; max-width: var(--measure); }
+.diagram { background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 1.25rem; overflow-x: auto; }
+.diagram svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+
+/* ---------- hero / demo ---------- */
+
+.hero { padding-top: 1rem; gap: 1.75rem; }
+.hero-meta {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem;
+  font-family: var(--font-mono); font-size: 0.75rem;
+  letter-spacing: 0.06em; color: var(--muted); text-transform: uppercase;
+}
+.hero-meta span { display: inline-flex; gap: 0.4rem; }
+.hero-meta b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.stage {
+  display: grid; grid-template-columns: minmax(0, 1fr) 168px;
+  gap: 1px; background: var(--rule);
+  border: 1px solid var(--rule); border-radius: 4px; overflow: hidden;
+}
+.stage-view, .stage-side { background: var(--surface); display: flex; flex-direction: column; }
+canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; touch-action: none; cursor: grab; }
+canvas:active { cursor: grabbing; }
+#minimap { cursor: default; background: var(--surface-2); }
+.stage-side { padding: 0.85rem; gap: 0.7rem; }
+.stage-label { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.legend { display: flex; flex-direction: column; gap: 0.3rem; }
+.legend div { display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.6875rem; color: var(--ink-2); }
+.swatch { width: 10px; height: 10px; border-radius: 1px; flex: none; }
+.stage-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0.5rem 0.85rem; border-top: 1px solid var(--rule);
+  font-family: var(--font-mono); font-size: 0.6875rem; color: var(--muted);
+}
+.stage-bar b { color: var(--ink-2); font-weight: 500; font-variant-numeric: tabular-nums; }
+.stage-bar.pinned { margin: auto -0.85rem -0.85rem; padding: 0.5rem 0.85rem; }
+button.ctrl {
+  font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--ink-2); background: var(--surface-2);
+  border: 1px solid var(--rule); border-radius: 3px; padding: 0.25rem 0.6rem; cursor: pointer;
+}
+button.ctrl:hover { color: var(--accent); border-color: var(--accent-hot); }
+
+footer {
+  margin-top: 4.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule);
+  font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); line-height: 1.8;
+}
+
+@media (max-width: 900px) {
+  .shell { grid-template-columns: 1fr; }
+  .rail { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--rule); padding: 1.5rem 1.25rem; }
+  .rail nav { flex-direction: row; flex-wrap: wrap; gap: 1rem 2rem; }
+  .main { padding: 1.5rem 1.25rem 4rem; }
+  h1 { font-size: 1.85rem; }
+  .stage { grid-template-columns: 1fr; }
+  .paso { grid-template-columns: 1.75rem 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <span class="brand-name">cub3D</span>
+      <span class="brand-sub">Guía de defensa · gramos-l</span>
+    </div>
+    <nav id="nav">
+      <div class="nav-group">
+        <span class="nav-title">Empezar aquí</span>
+        <a href="#como-estudiar">Cómo usar esta guía</a>
+        <a href="#que-es">Qué es cub3D</a>
+        <a href="#vocabulario">Vocabulario mínimo</a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-title">La idea</span>
+        <a href="#intuicion">La intuición: la linterna</a>
+        <a href="#vectores">Dirección y plano</a>
+        <a href="#fov">El campo de visión</a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-title">El algoritmo</span>
+        <a href="#dda">El DDA paso a paso</a>
+        <a href="#traza">Traza numérica completa</a>
+        <a href="#ojo-de-pez">El ojo de pez</a>
+        <a href="#columna">Pintar la columna</a>
+        <a href="#texturas">Elegir la textura</a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-title">El programa</span>
+        <a href="#viaje">Del comando al píxel</a>
+        <a href="#archivos">Qué hace cada archivo</a>
+        <a href="#estructuras">Las cajas de datos</a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-title">Robustez</span>
+        <a href="#validacion">Qué se comprueba</a>
+        <a href="#memoria">Memoria</a>
+        <a href="#portabilidad">Los dos sistemas</a>
+      </div>
+      <div class="nav-group">
+        <span class="nav-title">Defensa</span>
+        <a href="#guion">Guion de dos minutos</a>
+        <a href="#preguntas">Banco de preguntas</a>
+        <a href="#modificaciones">Modificar en vivo</a>
+        <a href="#limites">Límites conocidos</a>
+        <a href="#autoevaluacion">Autoevaluación</a>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="main">
+
+    <section class="hero" id="inicio">
+      <div class="sec-head">
+        <span class="eyebrow">Guía de estudio · 42 School</span>
+        <h1>cub3D, explicado desde cero</h1>
+      </div>
+      <p class="lede">Esta guía no da por supuesto que sepas programar. Empieza por qué es un
+      programa y termina en un banco de preguntas de defensa. Si la lees entera y entiendes cada
+      apartado, puedes explicar el proyecto completo sin haber escrito una línea de C.</p>
+
+      <div class="stage">
+        <div class="stage-view">
+          <canvas id="view" width="440" height="264" aria-label="Vista renderizada en tiempo real del mapa simple.cub"></canvas>
+          <div class="stage-bar">
+            <span>Arrastra sobre la vista para girar</span>
+            <button class="ctrl" id="toggle" type="button">Pausar</button>
+          </div>
+        </div>
+        <div class="stage-side">
+          <span class="stage-label">maps/simple.cub</span>
+          <canvas id="minimap" width="144" height="120" aria-label="Vista cenital del mapa con el abanico de rayos"></canvas>
+          <span class="stage-label">Textura por cara</span>
+          <div class="legend">
+            <div><span class="swatch" style="background:var(--n-tex)"></span> NO · norte</div>
+            <div><span class="swatch" style="background:var(--s-tex)"></span> SO · sur</div>
+            <div><span class="swatch" style="background:var(--w-tex)"></span> WE · oeste</div>
+            <div><span class="swatch" style="background:var(--e-tex)"></span> EA · este</div>
+          </div>
+          <div class="stage-bar pinned"><span>ángulo</span><b id="angle">0°</b></div>
+        </div>
+      </div>
+      <p class="note">Esta demostración ejecuta el mismo procedimiento que el programa en C, sobre el
+      mapa real del proyecto y con las texturas reales. Arrastra para girar: verás que cada pared
+      cambia de color según hacia dónde mira. Entender <em>por qué</em> es entender medio proyecto.</p>
+
+      <div class="hero-meta">
+        <span>Líneas de código <b>1 401</b></span>
+        <span>Archivos <b>19 + 1</b></span>
+        <span>Pantalla <b>1024 × 768</b></span>
+        <span>Rayos por imagen <b>1 024</b></span>
+      </div>
+    </section>
+
+    <section id="como-estudiar">
+      <div class="sec-head">
+        <span class="eyebrow">Empezar aquí</span>
+        <h2>Cómo usar esta guía</h2>
+      </div>
+      <p>El orden importa. Cada apartado usa palabras definidas en el anterior, así que saltar
+      adelante hace que todo parezca más difícil de lo que es.</p>
+
+      <div class="pasos">
+        <div class="paso">
+          <div>
+            <h4>Lee el vocabulario antes que nada</h4>
+            <p>Son doce palabras. Todo lo demás las da por sabidas. Si vuelves a encontrarte perdido
+            más adelante, casi siempre es que se te ha escapado una de ellas.</p>
+          </div>
+        </div>
+        <div class="paso">
+          <div>
+            <h4>Entiende la idea antes que la fórmula</h4>
+            <p>La sección de la linterna explica el proyecto entero sin una sola cuenta. Si esa parte
+            te queda clara, las matemáticas son sólo la forma precisa de decir lo mismo.</p>
+          </div>
+        </div>
+        <div class="paso">
+          <div>
+            <h4>Haz la traza numérica con papel</h4>
+            <p>Es el apartado más importante para la defensa. Copia la tabla a mano una vez. Si puedes
+            reproducirla sin mirar, dominas el algoritmo mejor que la mayoría.</p>
+          </div>
+        </div>
+        <div class="paso">
+          <div>
+            <h4>Responde el banco de preguntas en voz alta</h4>
+            <p>Las respuestas están ocultas a propósito. Contesta primero, despliega después. Leerlas
+            sin intentarlo da una falsa sensación de saber.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="note"><strong>Una advertencia honesta.</strong> Esta guía te permite explicar el
+      proyecto con precisión, pero no sustituye a saber programar. Si el evaluador te pide escribir
+      código nuevo delante de él, ninguna guía te salva. Lo que sí consigue es que entiendas de
+      verdad lo que hay escrito y por qué está escrito así.</p>
+    </section>
+
+    <section id="que-es">
+      <div class="sec-head">
+        <span class="eyebrow">Empezar aquí</span>
+        <h2>Qué es cub3D</h2>
+      </div>
+      <p>cub3D es un programa que muestra el interior de un laberinto en primera persona, como los
+      videojuegos de principios de los noventa. Te desplazas con el teclado y las paredes crecen o
+      menguan según te acercas o te alejas.</p>
+
+      <p>La frase que debes tener siempre lista es esta:</p>
+
+      <div class="concepto">
+        <span class="k">En una frase</span>
+        <p><b>cub3D lee un archivo de texto que describe un laberinto en dos dimensiones y lo dibuja
+        en pantalla como si fuera tridimensional, calculando para cada columna de píxeles a qué
+        distancia está la pared que tiene delante.</b></p>
+      </div>
+
+      <p>Nótese lo que <em>no</em> hace: no hay un modelo tridimensional en ninguna parte. El
+      laberinto es una cuadrícula plana escrita con unos y ceros, igual que un crucigrama. La
+      sensación de profundidad es un truco de dibujo, no geometría real. Ese es el concepto central
+      del proyecto y conviene decirlo pronto en la defensa.</p>
+
+      <p>El nombre de la técnica es <strong>ray casting</strong>, «lanzamiento de rayos». Se llama
+      así porque el programa lanza rayos imaginarios desde el ojo del jugador hacia el laberinto y
+      mide dónde chocan.</p>
+    </section>
+
+    <section id="vocabulario">
+      <div class="sec-head">
+        <span class="eyebrow">Empezar aquí</span>
+        <h2>Vocabulario mínimo</h2>
+      </div>
+      <p>Doce términos. Con estos entiendes el resto de la guía y buena parte de lo que el evaluador
+      te pregunte.</p>
+
+      <div class="scroller">
+        <table>
+          <thead><tr><th>Término</th><th>Qué significa</th></tr></thead>
+          <tbody>
+            <tr><td><b>Lenguaje C</b></td><td>El idioma en el que está escrito el proyecto. Es un lenguaje antiguo y muy directo: obliga a decir explícitamente cosas que otros lenguajes hacen solos, como pedir y devolver memoria.</td></tr>
+            <tr><td><b>Compilar</b></td><td>Traducir el texto que escribe la persona a instrucciones que la máquina ejecuta. El resultado es el <em>ejecutable</em>, el archivo <code>cub3D</code> que se lanza. Cambiar el código obliga a compilar de nuevo.</td></tr>
+            <tr><td><b>Función</b></td><td>Un bloque de instrucciones con nombre. Se le pasan datos, hace algo y a veces devuelve un resultado. <code>do_dda()</code> es una función.</td></tr>
+            <tr><td><b>Variable</b></td><td>Un dato guardado con un nombre. <code>perp</code> guarda una distancia.</td></tr>
+            <tr><td><b>Estructura</b></td><td>Una caja con compartimentos con nombre, para llevar juntos datos que van juntos. La estructura del jugador guarda su posición y hacia dónde mira.</td></tr>
+            <tr><td><b>Bucle</b></td><td>Repetir instrucciones. El motor repite el mismo cálculo 1024 veces, una por columna de la pantalla.</td></tr>
+            <tr><td><b>Memoria</b></td><td>El espacio de trabajo del programa. En C se <em>pide</em> antes de usarla y se <em>devuelve</em> al terminar.</td></tr>
+            <tr><td><b>Fuga de memoria</b></td><td>Pedir memoria y no devolverla. El programa se queda con espacio que ya no usa. En 42 es motivo de suspenso, por eso hay una sección entera sobre esto.</td></tr>
+            <tr><td><b>Puntero</b></td><td>Una variable que no guarda un dato sino la <em>dirección</em> donde vive ese dato. Como un número de casa en lugar de la casa. Es el concepto que más cuesta y el que más se pregunta.</td></tr>
+            <tr><td><b>Píxel</b></td><td>Cada punto de color de la pantalla. La ventana de cub3D tiene 1024 de ancho por 768 de alto: unos 786 000 puntos que hay que decidir de qué color pintar, muchas veces por segundo.</td></tr>
+            <tr><td><b>MinilibX</b></td><td>La biblioteca gráfica que da 42. Es lo único que sabe abrir una ventana y encender píxeles. Todo lo demás lo pone el proyecto.</td></tr>
+            <tr><td><b>Norminette</b></td><td>El corrector de estilo obligatorio de 42. Impone límites estrictos: máximo 25 líneas por función, 5 funciones por archivo, nombres en cierto formato. Explica por qué el código está tan troceado.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="concepto">
+        <span class="k">Por qué importa la Norminette</span>
+        <p>Si el evaluador pregunta «¿por qué tienes tantos archivos pequeños?», la respuesta no es
+        estética: <b>la norma limita cada función a 25 líneas y cada archivo a 5 funciones</b>. El
+        troceado no es una decisión de diseño libre, es una restricción del curso. Decirlo demuestra
+        que sabes por qué el código tiene la forma que tiene.</p>
+      </div>
+    </section>
+
+    <section id="intuicion">
+      <div class="sec-head">
+        <span class="eyebrow">La idea</span>
+        <h2>La intuición: la linterna</h2>
+      </div>
+      <p>Imagina que estás de pie en un laberinto completamente a oscuras, con una linterna de haz
+      muy fino. No puedes ver nada salvo el punto exacto donde apunta el haz.</p>
+
+      <p>Para hacerte una idea de lo que tienes delante, haces esto: apuntas al extremo izquierdo de
+      tu campo de visión y mides con una cinta métrica hasta la pared. Giras la linterna un poquito
+      a la derecha y vuelves a medir. Repites hasta llegar al extremo derecho. Al final tienes una
+      lista de distancias, una por cada dirección en la que has apuntado.</p>
+
+      <p>Con esa lista puedes dibujar el laberinto. La regla es sencilla y es toda la magia del
+      proyecto:</p>
+
+      <div class="concepto">
+        <span class="k">La regla fundamental</span>
+        <p><b>Cuanto más cerca está la pared, más alta se dibuja. Cuanto más lejos, más baja.</b>
+        Una pared a la mitad de distancia se dibuja el doble de alta.</p>
+      </div>
+
+      <p>Eso es exactamente lo que hace cub3D. La pantalla tiene 1024 columnas de píxeles; el
+      programa hace 1024 mediciones, una por columna, y pinta en cada una una barra vertical cuya
+      altura sale de la distancia medida. Puesto que las columnas están pegadas unas a otras, el
+      conjunto se ve como una pared continua.</p>
+
+      <p>Los tres huecos que quedan por rellenar, y que ocupan el resto de la guía, son:</p>
+
+      <ul>
+        <li><strong>Cómo se mide la distancia</strong> sin recorrer el rayo palmo a palmo. Es el
+        algoritmo DDA.</li>
+        <li><strong>Qué distancia se mide exactamente</strong>, porque la medición ingenua deforma la
+        imagen. Es el problema del ojo de pez.</li>
+        <li><strong>Qué se dibuja en la barra</strong>, porque no es un color plano sino un trozo de
+        una imagen de ladrillos.</li>
+      </ul>
+    </section>
+
+    <section id="vectores">
+      <div class="sec-head">
+        <span class="eyebrow">La idea</span>
+        <h2>Dirección y plano</h2>
+      </div>
+      <p>Para saber hacia dónde apunta cada uno de los 1024 rayos hacen falta dos flechas. En
+      matemáticas una flecha con dirección y longitud se llama <strong>vector</strong>, y se escribe
+      con dos números: cuánto avanza en horizontal y cuánto en vertical.</p>
+
+      <div class="cards">
+        <div class="card">
+          <h4>La flecha de dirección</h4>
+          <p>Apunta justo al centro de lo que el jugador está mirando. Si mira al norte, vale
+          <code>(0, −1)</code>: cero de desplazamiento horizontal, uno hacia arriba.</p>
+        </div>
+        <div class="card">
+          <h4>La flecha del plano</h4>
+          <p>Es perpendicular a la anterior, como los brazos en cruz respecto a la nariz. Marca la
+          anchura de lo que se ve.</p>
+        </div>
+      </div>
+
+      <p>Súmalas en distintas proporciones y obtienes todos los rayos intermedios. El programa
+      recorre las columnas de izquierda a derecha y para cada una calcula un número entre −1 y +1
+      que llama <code>camera_x</code>:</p>
+
+      <pre><code>camera_x = 2.0 * x / WIN_W - 1.0;
+dir_rayo_x = dirección_x + plano_x * camera_x;
+dir_rayo_y = dirección_y + plano_y * camera_x;</code></pre>
+
+      <div class="traduccion">
+        <span class="k">Qué dice esto en castellano</span>
+        Convierte el número de columna (de 0 a 1023) en una posición dentro de la pantalla que vale
+        −1 en el borde izquierdo, 0 justo en el centro y +1 en el borde derecho. Después construye
+        la dirección del rayo como «la dirección en la que miro, más un tanto de mi anchura de
+        visión hacia un lado». En el centro no se suma nada y el rayo coincide con la mirada; en los
+        bordes se suma el plano entero.
+      </div>
+
+      <p>La ventaja de trabajar así es que <strong>girar la vista no toca el laberinto para nada</strong>.
+      Rotar la cámara es rotar estas dos flechas, cuatro números en total. El mapa nunca se mueve ni
+      se transforma. Es una de las razones por las que la técnica era viable en ordenadores de 1992.</p>
+    </section>
+
+    <section id="fov">
+      <div class="sec-head">
+        <span class="eyebrow">La idea</span>
+        <h2>El campo de visión</h2>
+      </div>
+      <p>La longitud de la flecha del plano decide cuánto mundo entra en la pantalla. En este
+      proyecto vale <code>0,66</code>, y de ahí sale un campo de visión de <strong>66,85 grados</strong>.</p>
+
+      <p>La cuenta es la de un triángulo rectángulo: la dirección mide 1, el plano mide 0,66, y el
+      ángulo hasta el borde de la pantalla es <code>atan(0,66 / 1)</code>. Como hay borde a ambos
+      lados, el total es el doble:</p>
+
+      <pre><code>campo de visión = 2 × atan(0,66) = 66,85°</code></pre>
+
+      <h3>De dónde sale ese número</h3>
+      <p>Aquí es donde casi todo el mundo responde mal. La respuesta habitual —«porque 67 grados es
+      lo natural para el ojo humano»— suena razonable, pero es una justificación inventada después.
+      El número no viene de la anatomía: viene de <strong>la forma de la ventana</strong>.</p>
+
+      <p>El razonamiento es este. Coge un cubo del mundo, visto de frente, a una distancia
+      cualquiera. Para que se vea <b>cuadrado</b> en pantalla —ni achatado ni estirado— tiene que
+      ocupar tantos píxeles de alto como de ancho. Y las dos cosas se pueden calcular:</p>
+
+      <div class="scroller">
+        <table>
+          <thead><tr><th>Medida en pantalla</th><th>Fórmula</th><th>De dónde sale</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Alto del cubo, en píxeles</td>
+              <td class="mono">alto_ventana ÷ d</td>
+              <td>Es literalmente la fórmula de la altura de pared que usa el proyecto</td>
+            </tr>
+            <tr>
+              <td>Ancho del cubo, en píxeles</td>
+              <td class="mono">ancho_ventana ÷ (2 × plano × d)</td>
+              <td>A distancia <span class="mono">d</span> la pantalla abarca <span class="mono">2 × plano × d</span> de mundo</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Igualamos las dos, porque queremos que el cubo salga cuadrado. La distancia
+      <code>d</code> aparece en los dos lados y <b>se cancela</b> —da igual lo lejos que esté el
+      cubo, que es justo lo que uno espera— y queda:</p>
+
+      <pre><code>plano = (ancho_ventana ÷ alto_ventana) ÷ 2
+
+Con 1024 × 768  →  (4/3) ÷ 2  =  0,6667</code></pre>
+
+      <p>Ahí está el 0,66. No es un ajuste estético: es <strong>la mitad de la relación de aspecto
+      de la ventana</strong>, redondeado. Es el valor que hace que la geometría no mienta.</p>
+
+      <div class="concepto">
+        <span class="k">Comprobado midiendo</span>
+        <p>Renderizando el mismo cubo con distintos valores del plano y midiendo cuántos píxeles
+        ocupa: con <b>0,6667</b> sale 307 × 307, cuadrado exacto. Con <b>0,66</b> sale 311 × 307, un
+        1,3 % de error, invisible. Con <b>0,50</b> sale 409 × 307, claramente estirado a lo ancho, y
+        con <b>1,00</b> sale 205 × 307, achatado.</p>
+      </div>
+
+      <div class="concepto aviso">
+        <span class="k">La trampa: está atado a la resolución</span>
+        <p>Como el número sale de <code>ancho ÷ alto</code>, <b>si cambias la resolución tienes que
+        cambiarlo también</b>. Con 1024 × 768 (4:3) toca 0,667; con 1920 × 1080 (16:9) tocaría
+        <b>0,889</b>. Si pasas a 16:9 y dejas el 0,66, todo se ve estirado en torno a un 35 %.<br><br>
+        Si el evaluador te pide cambiar la resolución, decir esto sin que te lo pregunten es de las
+        cosas que mejor sientan: demuestra que entiendes de dónde sale la constante y no solo dónde
+        está escrita.</p>
+      </div>
+
+      <div class="concepto">
+        <span class="k">Pregunta clásica de defensa</span>
+        <p><b>«¿Por qué 0,66?»</b> Porque es la mitad de la relación de aspecto de la ventana, y eso
+        hace que un cubo del mundo se vea cuadrado en pantalla. Como efecto secundario da un campo de
+        visión de 66,85°, cómodo de mirar. Subirlo ensancha la vista pero estira los bordes; bajarlo
+        produce sensación de mirar por un tubo.</p>
+      </div>
+    </section>
+
+    <section id="dda">
+      <div class="sec-head">
+        <span class="eyebrow">El algoritmo</span>
+        <h2>El DDA paso a paso</h2>
+      </div>
+      <p>Ya sabemos hacia dónde va cada rayo. Falta averiguar dónde choca. La forma obvia sería
+      avanzar el rayo a pasitos muy pequeños comprobando en cada uno si ya estamos dentro de una
+      pared. Funciona, pero es mala idea por dos motivos: si el paso es grande el rayo se cuela por
+      las esquinas sin detectarlas, y si es pequeño se malgastan miles de comprobaciones inútiles.</p>
+
+      <p>El algoritmo <strong>DDA</strong> resuelve las dos cosas a la vez con una observación
+      sencilla: <em>lo único que importa es cuándo el rayo cruza una línea de la cuadrícula</em>,
+      porque solo ahí puede cambiar de casilla. Así que en lugar de avanzar a pasitos, salta
+      directamente de frontera a frontera.</p>
+
+      <div class="concepto">
+        <span class="k">Las dos magnitudes del DDA</span>
+        <p><b>delta</b> es «cuánto recorre el rayo al cruzar una franja completa de la cuadrícula».
+        Es una constante para cada rayo: se calcula una vez y no cambia.<br>
+        <b>side</b> es «cuánto falta para llegar a la próxima línea». Este sí cambia: cada vez que
+        se cruza una línea, se le suma el delta correspondiente.</p>
+      </div>
+
+      <p>Hay un delta y un side por cada eje. En cada vuelta el algoritmo mira cuál de las dos
+      fronteras está más cerca y salta a esa:</p>
+
+      <pre><code><span class="kw">mientras</span> no hayamos chocado:
+    <span class="kw">si</span> side_x &lt; side_y:          <span class="cm">/* la línea vertical está más cerca */</span>
+        side_x += delta_x
+        avanzar una casilla en horizontal
+        side = 0                <span class="cm">/* recordamos que cruzamos una vertical */</span>
+    <span class="kw">si no</span>:
+        side_y += delta_y
+        avanzar una casilla en vertical
+        side = 1
+    <span class="kw">si</span> la casilla nueva no es un '0': hemos chocado</code></pre>
+
+      <div class="traduccion">
+        <span class="k">Qué dice esto en castellano</span>
+        En cada paso, pregunta: «¿qué me pilla antes, la siguiente línea vertical o la siguiente
+        horizontal?». Salta a la más cercana, apunta en qué casilla has caído y comprueba si es
+        pared. Si lo es, has terminado. Si no, repite. Como cada salto cae exactamente sobre una
+        frontera, el rayo visita <em>todas</em> las casillas que atraviesa y ninguna de más.
+      </div>
+
+      <figure>
+        <div class="diagram">
+          <svg viewBox="0 0 620 300" role="img" aria-label="Cuadrícula del mapa con un rayo que avanza alternando saltos horizontales y verticales hasta chocar con una pared">
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0,0 L10,5 L0,10 z" fill="var(--accent-hot)"/>
+              </marker>
+            </defs>
+            <g stroke="var(--rule)" stroke-width="1">
+              <path d="M40 30 H520 M40 90 H520 M40 150 H520 M40 210 H520 M40 270 H520"/>
+              <path d="M40 30 V270 M100 30 V270 M160 30 V270 M220 30 V270 M280 30 V270 M340 30 V270 M400 30 V270 M460 30 V270 M520 30 V270"/>
+            </g>
+            <rect x="340" y="90" width="60" height="60" fill="var(--s-tex)" opacity="0.9"/>
+            <text x="370" y="126" text-anchor="middle" font-family="ui-monospace, monospace" font-size="15" fill="#fff" font-weight="700">1</text>
+            <line x1="70" y1="240" x2="392" y2="132" stroke="var(--accent-hot)" stroke-width="2.5" marker-end="url(#ah)"/>
+            <g fill="var(--accent-2)">
+              <circle cx="100" cy="230" r="4"/><circle cx="160" cy="210" r="4"/>
+              <circle cx="190" cy="200" r="4"/><circle cx="220" cy="190" r="4"/>
+              <circle cx="280" cy="170" r="4"/><circle cx="310" cy="160" r="4"/>
+              <circle cx="340" cy="150" r="4"/>
+            </g>
+            <circle cx="70" cy="240" r="6" fill="var(--accent)"/>
+            <text x="70" y="222" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="var(--ink)" font-weight="700">jugador</text>
+            <text x="404" y="112" font-family="ui-monospace, monospace" font-size="12" fill="var(--ink)" font-weight="700">choque</text>
+            <text x="404" y="128" font-family="ui-monospace, monospace" font-size="11" fill="var(--muted)">side = 0</text>
+          </svg>
+        </div>
+        <figcaption>Cada punto azul es un cruce de frontera, es decir, una vuelta del bucle. El rayo
+        no se mueve a pasos regulares: los saltos son desiguales porque cada uno llega justo hasta la
+        siguiente línea de la cuadrícula.</figcaption>
+      </figure>
+
+      <p>Al salir del bucle guardamos un dato que resultará clave: <code>side</code> vale 0 si lo
+      último que cruzamos fue una línea vertical y 1 si fue horizontal. Dicho de otro modo, nos dice
+      si hemos chocado contra una cara de pared orientada al este/oeste o al norte/sur. Ese único
+      número decidirá después qué textura se pinta.</p>
+    </section>
+
+    <section id="traza">
+      <div class="sec-head">
+        <span class="eyebrow">El algoritmo</span>
+        <h2>Traza numérica completa</h2>
+      </div>
+      <p>Este es el apartado que más impresiona en una defensa y el que más conviene memorizar.
+      Vamos a seguir <em>un</em> rayo concreto, con números reales, desde que nace hasta que se
+      convierte en píxeles.</p>
+
+      <p>Partimos del mapa <code>simple.cub</code>. El jugador arranca en la casilla marcada con
+      <code>N</code>, es decir mirando al norte. Las coordenadas de las casillas empiezan en cero,
+      con la fila 0 arriba:</p>
+
+      <pre><code>       columna: 0 1 2 3 4 5
+   fila 0:      1 1 1 1 1 1
+   fila 1:      1 0 0 1 0 1
+   fila 2:      1 0 1 0 0 1
+   fila 3:      1 1 0 0 <span class="kw">N</span> 1     <span class="cm">← el jugador está aquí, en (4, 3)</span>
+   fila 4:      1 1 1 1 1 1</code></pre>
+
+      <div class="concepto">
+        <span class="k">Punto de partida</span>
+        <p><b>Posición:</b> (4,5 · 3,5) — el medio punto sitúa al jugador en el <em>centro</em> de su
+        casilla, no en la esquina.<br>
+        <b>Dirección:</b> (0 · −1) — mirando al norte, que en pantalla es hacia arriba.<br>
+        <b>Plano:</b> (0,66 · 0) — perpendicular a la mirada.<br>
+        <b>Rayo elegido:</b> el del borde izquierdo de la pantalla, es decir la columna 0, para la
+        que <code>camera_x</code> vale −1.</p>
+      </div>
+
+      <h3>Preparación</h3>
+      <p>Antes de empezar a saltar se calculan cuatro cosas. Todas salen de la dirección del rayo:</p>
+
+      <div class="scroller">
+        <table>
+          <thead><tr><th>Magnitud</th><th>Cuenta</th><th>Valor</th><th>Qué significa</th></tr></thead>
+          <tbody>
+            <tr><td>Dirección del rayo</td><td class="mono">(0 · −1) + (0,66 · 0) × (−1)</td><td class="mono">(−0,66 · −1)</td><td>Apunta arriba y a la izquierda</td></tr>
+            <tr><td>delta_x</td><td class="mono">1 ÷ 0,66</td><td class="mono">1,5152</td><td>Lo que recorre al cruzar una franja vertical</td></tr>
+            <tr><td>delta_y</td><td class="mono">1 ÷ 1</td><td class="mono">1,0000</td><td>Lo que recorre al cruzar una franja horizontal</td></tr>
+            <tr><td>side_x inicial</td><td class="mono">(4,5 − 4) × 1,5152</td><td class="mono">0,7576</td><td>Falta esto para la primera línea vertical</td></tr>
+            <tr><td>side_y inicial</td><td class="mono">(3,5 − 3) × 1,0</td><td class="mono">0,5000</td><td>Falta esto para la primera línea horizontal</td></tr>
+            <tr><td>paso</td><td class="mono">ambos negativos</td><td class="mono">(−1 · −1)</td><td>Avanzará hacia la izquierda y hacia arriba</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>El recorrido</h3>
+      <p>Ahora el bucle. En cada vuelta se compara <code>side_x</code> con <code>side_y</code> y se
+      salta por el menor:</p>
+
+      <div class="scroller">
+        <table>
+          <thead>
+            <tr><th>Vuelta</th><th>side_x</th><th>side_y</th><th>¿Cuál es menor?</th><th>Casilla nueva</th><th>Contenido</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">1</td><td class="mono">0,7576</td><td class="mono">0,5000</td>
+              <td>side_y → salta en vertical</td><td class="mono">(4, 2)</td><td><code>0</code> · sigue</td>
+            </tr>
+            <tr>
+              <td class="num">2</td><td class="mono">0,7576</td><td class="mono">1,5000</td>
+              <td>side_x → salta en horizontal</td><td class="mono">(3, 2)</td><td><code>0</code> · sigue</td>
+            </tr>
+            <tr class="hit">
+              <td class="num">3</td><td class="mono">2,2727</td><td class="mono">1,5000</td>
+              <td>side_y → salta en vertical</td><td class="mono">(3, 1)</td><td><code>1</code> · <b>choque</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Tres vueltas y hemos terminado. Fíjate en la vuelta 2: tras el primer salto,
+      <code>side_y</code> pasó de 0,5 a 1,5 (se le sumó su delta de 1,0), y eso hizo que la línea
+      vertical pasara a estar más cerca. Ahí es donde el algoritmo cambia de eje. Esa alternancia es
+      lo que hace que el rayo siga fielmente su trayectoria diagonal.</p>
+
+      <h3>El resultado</h3>
+      <p>El último salto fue vertical, así que <code>side</code> vale 1. Con eso se calcula todo lo
+      demás:</p>
+
+      <div class="scroller">
+        <table>
+          <thead><tr><th>Magnitud</th><th>Cuenta</th><th>Valor</th></tr></thead>
+          <tbody>
+            <tr><td>Distancia perpendicular</td><td class="mono">side_y − delta_y = 2,5 − 1,0</td><td class="mono">1,5</td></tr>
+            <tr><td>Altura de la barra</td><td class="mono">768 ÷ 1,5</td><td class="mono">512 px</td></tr>
+            <tr><td>Píxel donde empieza</td><td class="mono">−512÷2 + 768÷2</td><td class="mono">128</td></tr>
+            <tr><td>Píxel donde acaba</td><td class="mono">512÷2 + 768÷2</td><td class="mono">640</td></tr>
+            <tr><td>Punto de impacto en la pared</td><td class="mono">4,5 + 1,5 × (−0,66) = 3,51</td><td class="mono">0,51</td></tr>
+            <tr><td>Textura elegida</td><td class="mono">side=1 y el rayo va hacia arriba</td><td class="mono">SO (sur)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="concepto">
+        <span class="k">Los dos detalles que demuestran que lo entiendes</span>
+        <p><b>Por qué se resta un delta.</b> Al detectar el choque ya habíamos sumado el delta,
+        así que <code>side_y</code> apunta a la línea <em>siguiente</em> a la pared, no a la pared.
+        Restarlo devuelve la distancia al punto exacto del impacto. Sale gratis, sin ninguna raíz
+        cuadrada.<br><br>
+        <b>Por qué 0,51 y no 3,51.</b> Solo interesa <em>en qué parte</em> de la casilla se dio el
+        golpe, no en qué casilla. Se descarta la parte entera y queda la fracción: el impacto fue
+        casi en el centro de esa pared. Ese número decidirá qué franja vertical del dibujo de
+        ladrillos se pinta.</p>
+      </div>
+
+      <p class="note"><strong>Comprobación de coherencia.</strong> La barra mide 512 píxeles de una
+      pantalla de 768, ocupa dos tercios de la altura y está centrada (de 128 a 640). Tiene sentido:
+      la pared está a distancia 1,5, algo más de una casilla, o sea bastante cerca. Si el evaluador
+      te pide predecir qué pasaría a distancia 3, la respuesta es inmediata: la barra mediría
+      768 ÷ 3 = 256 píxeles, la mitad de alta.</p>
+    </section>
+
+    <section id="ojo-de-pez">
+      <div class="sec-head">
+        <span class="eyebrow">El algoritmo</span>
+        <h2>El ojo de pez</h2>
+      </div>
+      <p>Aquí está la sutileza que más se pregunta en las defensas, y la que separa a quien ha
+      entendido el proyecto de quien lo ha copiado.</p>
+
+      <p>Parece natural medir la distancia en línea recta del jugador hasta el punto de impacto: la
+      distancia de toda la vida, la que daría una cinta métrica. Pues bien, <strong>hacer eso
+      deforma la imagen</strong>. Las paredes rectas aparecen curvadas, abombadas hacia el
+      espectador. Es el mismo efecto que produce una mirilla de puerta, y por eso se llama
+      <em>ojo de pez</em>.</p>
+
+      <p>La razón es geométrica. Ponte frente a una pared recta: el punto que tienes justo enfrente
+      está más cerca de ti que los puntos de la misma pared que quedan a los lados. Si dibujas cada
+      columna según su distancia en línea recta, las columnas de los bordes salen más bajas, y una
+      pared plana se ve hundida por los extremos.</p>
+
+      <p>La solución es medir <strong>la distancia perpendicular</strong>: no del jugador al punto,
+      sino desde el plano de la cámara. Con nuestro rayo de ejemplo la diferencia es concreta:</p>
+
+      <div class="scroller">
+        <table>
+          <thead><tr><th>Forma de medir</th><th>Distancia</th><th>Altura de la barra</th><th>Efecto</th></tr></thead>
+          <tbody>
+            <tr><td>En línea recta (euclídea)</td><td class="mono">1,7972</td><td class="mono">427 px</td><td>Pared curvada</td></tr>
+            <tr class="hit"><td>Perpendicular (la correcta)</td><td class="mono">1,5000</td><td class="mono">512 px</td><td>Pared recta</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Ochenta y cinco píxeles de diferencia, un 20 % más baja, <em>solo en la columna del borde</em>.
+      En el centro de la pantalla ambas medidas coinciden exactamente. Como el error crece
+      progresivamente del centro hacia los lados, el resultado es una curva, no un escalón.</p>
+
+      <div class="concepto">
+        <span class="k">Lo elegante de la solución</span>
+        <p>La distancia perpendicular <b>no cuesta ni una operación extra</b>. Ya está calculada
+        dentro del DDA: es <code>side − delta</code>, la resta que vimos en la traza. La corrección
+        del ojo de pez, que en otros motores exige cosenos, aquí es un efecto secundario gratuito de
+        cómo funciona el algoritmo. Si el evaluador te pregunta cómo corriges el ojo de pez, la
+        respuesta que impresiona es: «no lo corrijo después, es que nunca lo llego a producir».</p>
+      </div>
+    </section>
+
+    <section id="columna">
+      <div class="sec-head">
+        <span class="eyebrow">El algoritmo</span>
+        <h2>Pintar la columna</h2>
+      </div>
+      <p>Con la distancia ya sabemos la altura. Cada columna de la pantalla se pinta en tres tramos,
+      de arriba abajo:</p>
+
+      <div class="pasos">
+        <div class="paso">
+          <div>
+            <h4>El techo</h4>
+            <p>Desde el píxel 0 hasta donde empieza la pared, todo del color de techo declarado en el
+            archivo. Es un color plano, sin textura.</p>
+          </div>
+        </div>
+        <div class="paso">
+          <div>
+            <h4>La pared</h4>
+            <p>La barra, rellenada con una franja vertical de la imagen de ladrillos, estirada o
+            comprimida para encajar en la altura calculada.</p>
+          </div>
+        </div>
+        <div class="paso">
+          <div>
+            <h4>El suelo</h4>
+            <p>Desde donde acaba la pared hasta el píxel 767, del color de suelo. También plano.</p>
+          </div>
+        </div>
+      </div>
+
+      <p>El estiramiento de la textura se consigue con un <em>paso</em>: si la imagen tiene 64 píxeles
+      de alto y la barra mide 512, se avanza <code>64 ÷ 512 = 0,125</code> píxeles de imagen por cada
+      píxel de pantalla. Es decir, cada fila de la imagen se repite ocho veces y la pared se ve de
+      cerca. Con una barra de 32 píxeles el paso sería 2 y se saltarían filas alternas.</p>
+
+      <div class="concepto">
+        <span class="k">Recorte sin deformación</span>
+        <p>Cuando el jugador se pega a una pared, la barra calculada puede medir más que la pantalla
+        entera: en este mismo mapa, el rayo del borde derecho da 1013 píxeles para una pantalla de
+        768, porque choca a solo 0,76 de distancia. El programa
+        recorta el dibujo a lo que cabe, <b>pero no recalcula el paso</b>. Si lo recalculara, la
+        textura se comprimiría para caber y la pared parecería encogerse al acercarse. Recortando,
+        simplemente vemos un trozo ampliado, que es lo correcto.</p>
+      </div>
+
+      <h3>Por qué la imagen no parpadea</h3>
+      <p>Un detalle que se pregunta a menudo. El programa no dibuja directamente en la ventana. Pinta
+      los 786 000 píxeles en una imagen guardada en memoria y, cuando está entera, la vuelca a la
+      pantalla de una sola vez.</p>
+
+      <p>Si dibujara directamente, el ojo vería el barrido de las columnas de izquierda a derecha
+      como un parpadeo, y en cada instante la pantalla mostraría media imagen vieja y media nueva.
+      La técnica se llama <strong>doble búfer</strong> y su nombre en la defensa vale puntos.</p>
+    </section>
+
+    <section id="texturas">
+      <div class="sec-head">
+        <span class="eyebrow">El algoritmo</span>
+        <h2>Elegir la textura</h2>
+      </div>
+      <p>El archivo de escena declara cuatro imágenes, una por cada orientación de pared: norte, sur,
+      este y oeste. Elegir la correcta es sorprendentemente fácil, porque el DDA ya guardó el dato
+      necesario en <code>side</code>.</p>
+
+      <p>La regla tiene una vuelta de tuerca que conviene decir bien, porque es contraintuitiva:</p>
+
+      <div class="concepto">
+        <span class="k">El detalle que se pregunta</span>
+        <p><b>Un rayo que viaja hacia el sur golpea la cara NORTE de la pared.</b> Es lógico si lo
+        piensas: para verle la cara norte a un muro tienes que estar al norte de él y mirar hacia el
+        sur. Por eso en el código la condición «el rayo va hacia abajo» selecciona la textura
+        <code>NO</code> y no la <code>SO</code>. Quien no ha entendido esto suele contestar al revés.</p>
+      </div>
+
+      <div class="scroller">
+        <table>
+          <thead><tr><th>Última línea cruzada</th><th>Hacia dónde va el rayo</th><th>Cara que ve</th><th>Textura</th><th>Color en el proyecto</th></tr></thead>
+          <tbody>
+            <tr><td>Horizontal (<code>side</code> 1)</td><td>Hacia el sur</td><td>Norte</td><td><code>NO</code></td><td>Ladrillo rojo</td></tr>
+            <tr><td>Horizontal (<code>side</code> 1)</td><td>Hacia el norte</td><td>Sur</td><td><code>SO</code></td><td>Ladrillo azul</td></tr>
+            <tr><td>Vertical (<code>side</code> 0)</td><td>Hacia el este</td><td>Oeste</td><td><code>WE</code></td><td>Ladrillo verde</td></tr>
+            <tr><td>Vertical (<code>side</code> 0)</td><td>Hacia el oeste</td><td>Este</td><td><code>EA</code></td><td>Ladrillo dorado</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>En la demostración del principio puedes comprobarlo tú mismo: gira despacio y observa cómo
+      la misma pared cambia de color al rodearla. Los cuatro colores no son decorativos, están
+      elegidos precisamente para que se vea que cada cara usa una imagen distinta.</p>
+
+      <h3>El espejo</h3>
+      <p>En dos de los cuatro casos la textura hay que darle la vuelta horizontalmente. Si no se
+      hace, al rodear una pared y mirarla desde el otro lado el dibujo aparece reflejado, como visto
+      en un espejo. Con ladrillos regulares casi no se nota; con una textura que tuviera una letra
+      escrita, saltaría a la vista.</p>
+    </section>
+
+    <section id="viaje">
+      <div class="sec-head">
+        <span class="eyebrow">El programa</span>
+        <h2>Del comando al píxel</h2>
+      </div>
+      <p>Este recorrido te permite responder a «cuéntame qué hace tu programa» de principio a fin, en
+      orden, sin dejarte nada. Es literalmente la secuencia que ocurre al escribir
+      <code>./cub3D maps/simple.cub</code>.</p>
+
+      <div class="pasos">
+        <div class="paso">
+          <div>
+            <h4>Arranque y limpieza</h4>
+            <p>El programa pone a cero toda su memoria de trabajo antes de nada. Esto importa: si
+            algo falla en el segundo siguiente, ya se sabe que lo que no se ha rellenado está vacío y
+            se puede liberar sin peligro. Los colores de suelo y techo se marcan con <code>−1</code>
+            para poder distinguir «sin declarar» de «declarado como negro».</p>
+          </div>
+        </div>
+        <div class="paso">
+          <div>
+            <h4>Comprobación del argumento</h4>
+            <p>Debe haber exactamente un argumento y su nombre debe terminar en <code>.cub</code>. Si
+            no, se avisa y se sale.</p>
+          </div>
+        </div>
+        <div class="paso">
+          <div>
+            <h4>Lectura del archivo</h4>
+            <p>Se abre, se lee entero a memoria y se parte en líneas sueltas. Si no se puede abrir
+            —porque no existe o no hay permiso— se avisa y se sale.</p>
+          </div>
+        </div>
+        <div class="paso">
+          <div>
+            <h4>Lectura de la configuración</h4>
+            <p>Se recorren las líneas buscando los seis elementos: las cuatro texturas y los dos
+            colores. Pueden ir en cualquier orden y con líneas en blanco entre medias. De cada
+            textura se comprueba <em>en ese momento</em> que el archivo existe y se puede abrir; de
+            cada color, que sean tres números entre 0 y 255.</p>
+          </div>
+        </div>
+        <div class="paso">
+          <div>
+            <h4>Extracción del mapa</h4>
+            <p>Todo lo que queda después de la configuración es el laberinto. Como las filas pueden
+            tener distinta longitud, se mide la más larga y se rellenan las demás con espacios por la
+            derecha. A partir de aquí el mapa es un rectángulo perfecto y el resto del programa puede
+            consultarlo sin comprobar longitudes.</p>
+          </div>
+        </div>
+        <div class="paso">
+          <div>
+            <h4>Validación del mapa</h4>
+            <p>Se recorre casilla por casilla comprobando tres cosas: que no haya caracteres
+            extraños, que haya exactamente un jugador, y que ninguna casilla transitable esté
+            expuesta al exterior. Al encontrar la letra del jugador se anota su posición y hacia
+            dónde mira, y esa casilla se convierte en suelo normal.</p>
+          </div>
+        </div>
+        <div class="paso">
+          <div>
+            <h4>Liberación del texto original</h4>
+            <p>El contenido del archivo ya no hace falta: el mapa está copiado. Se devuelve esa
+            memoria en cuanto deja de usarse, no al final del programa.</p>
+          </div>
+        </div>
+        <div class="paso">
+          <div>
+            <h4>Apertura de la ventana</h4>
+            <p>Se arranca la biblioteca gráfica, se crea la ventana de 1024×768, se reserva la imagen
+            de trabajo donde se pintará cada fotograma y se cargan las cuatro texturas.</p>
+          </div>
+        </div>
+        <div class="paso">
+          <div>
+            <h4>Registro de los eventos</h4>
+            <p>Se le dice al sistema qué hacer cuando se pulse una tecla, cuando se suelte y cuando
+            se pulse la cruz de cerrar. Y se registra la función que debe repetirse continuamente
+            mientras la ventana esté abierta.</p>
+          </div>
+        </div>
+        <div class="paso">
+          <div>
+            <h4>El bucle infinito</h4>
+            <p>A partir de aquí el programa no hace otra cosa que repetir tres pasos: mover al
+            jugador si hay teclas pulsadas, girarlo si toca, y dibujar los 1024 rayos. Una y otra vez
+            hasta que se cierre la ventana.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="concepto">
+        <span class="k">El detalle de las teclas que da puntos</span>
+        <p>Al pulsar una tecla el programa <b>no mueve al jugador</b>. Solo apunta «la W está
+        pulsada» en una casilla de memoria. Es el bucle de dibujo quien, en cada fotograma, mira esas
+        anotaciones y aplica el movimiento.<br><br>
+        ¿Por qué complicarlo así? Porque si el movimiento dependiera del evento de teclado, el
+        avance iría a la velocidad a la que el sistema operativo repite las teclas, con el tirón
+        inicial característico. Y no se podrían combinar teclas: avanzar y girar a la vez sería
+        imposible. Separándolo, el movimiento es continuo, suave y combinable.</p>
+      </div>
+    </section>
+
+    <section id="archivos">
+      <div class="sec-head">
+        <span class="eyebrow">El programa</span>
+        <h2>Qué hace cada archivo</h2>
+      </div>
+      <p>Si el evaluador abre un archivo al azar, esto te permite decir de qué va sin leerlo. Están
+      agrupados por responsabilidad.</p>
+
+      <div class="scroller">
+        <table>
+          <thead><tr><th>Archivo</th><th>Líneas</th><th>De qué se encarga</th></tr></thead>
+          <tbody>
+            <tr><td><code>main.c</code></td><td class="num">35</td><td>Pone todo a cero, comprueba el argumento y llama a las tres grandes fases: leer, preparar y arrancar.</td></tr>
+            <tr><td><code>parse_scene.c</code></td><td class="num">55</td><td>Dirige el proceso de lectura completo. Es el índice del parseo.</td></tr>
+            <tr><td><code>parse_file.c</code></td><td class="num">113</td><td>Abre el archivo, lo lee entero y lo trocea en líneas.</td></tr>
+            <tr><td><code>parse_elements.c</code></td><td class="num">97</td><td>Reconoce las seis líneas de configuración y comprueba que las texturas existan.</td></tr>
+            <tr><td><code>parse_color.c</code></td><td class="num">56</td><td>Convierte el texto «220,100,0» en un color, validando el rango.</td></tr>
+            <tr><td><code>parse_map.c</code></td><td class="num">95</td><td>Recorta el laberinto y rellena las filas cortas para dejarlo rectangular.</td></tr>
+            <tr><td><code>validate_map.c</code></td><td class="num">90</td><td>Comprueba caracteres, jugador único y cierre del mapa. Además fija la posición inicial.</td></tr>
+            <tr><td><code>init.c</code></td><td class="num">47</td><td>Abre la ventana, reserva la imagen de trabajo y carga las cuatro texturas.</td></tr>
+            <tr><td><code>hooks.c</code></td><td class="num">71</td><td>Gestiona teclas, cierre de ventana y el bucle que se repite sin parar.</td></tr>
+            <tr><td><code>move.c</code></td><td class="num">71</td><td>Movimiento, choques contra paredes y giro de la cámara.</td></tr>
+            <tr><td><code>raycast.c</code></td><td class="num">104</td><td>El corazón: prepara el rayo, ejecuta el DDA y calcula distancia y altura.</td></tr>
+            <tr><td><code>render.c</code></td><td class="num">59</td><td>Recorre las 1024 columnas, pinta techo y suelo, y publica la imagen.</td></tr>
+            <tr><td><code>draw_wall.c</code></td><td class="num">73</td><td>Elige la textura, calcula qué franja usar y la copia píxel a píxel.</td></tr>
+            <tr><td><code>destroy_macos.c</code><br><code>destroy_linux.c</code></td><td class="num">18<br>19</td><td>Cierre de la biblioteca gráfica. Solo uno de los dos entra en la compilación.</td></tr>
+            <tr><td><code>utils/</code> (4 archivos)</td><td class="num">235</td><td>Herramientas propias: medir y copiar texto, reservar memoria, imprimir errores y liberarlo todo.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="concepto">
+        <span class="k">Por qué hay utilidades propias</span>
+        <p>Funciones como «medir la longitud de un texto» existen ya en el lenguaje, pero <b>42
+        prohíbe usarlas</b> salvo un puñado autorizado. Hay que reimplementarlas. Por eso la carpeta
+        <code>utils/</code> contiene versiones caseras con el prefijo <code>ft_</code>, que significa
+        «42». No es desconfianza hacia la biblioteca estándar: es el ejercicio del curso.</p>
+      </div>
+    </section>
+
+    <section id="estructuras">
+      <div class="sec-head">
+        <span class="eyebrow">El programa</span>
+        <h2>Las cajas de datos</h2>
+      </div>
+      <p>Todo el estado del programa vive en una sola caja grande que se pasa de función en función.
+      No hay datos sueltos ni variables globales, algo que la norma de 42 prohíbe y que el evaluador
+      puede comprobar.</p>
+
+      <div class="scroller">
+        <table>
+          <thead><tr><th>Caja</th><th>Qué guarda dentro</th><th>Detalle que conviene saber</th></tr></thead>
+          <tbody>
+            <tr><td>La caja del juego</td><td>La ventana, el mapa, la configuración, el jugador y las teclas</td><td>Es la caja grande: contiene a todas las demás y se pasa a casi todas las funciones</td></tr>
+            <tr><td>La caja del jugador</td><td>Posición y las dos flechas: dirección y plano</td><td>La posición lleva decimales. El centro de una casilla es <code>4,5</code>, no <code>4</code></td></tr>
+            <tr><td>La caja del rayo</td><td>Todo el estado de un rayo: deltas, sides, distancia, altura</td><td>Se reserva <em>una sola vez</em> y se reutiliza en las 1024 columnas</td></tr>
+            <tr><td>La caja de imagen</td><td>Dónde están los píxeles y cómo están organizados</td><td>Sirve tanto para la pantalla como para las cuatro texturas: mismo formato</td></tr>
+            <tr><td>La caja de teclas</td><td>Seis señales de «pulsada / no pulsada»</td><td>El puente entre el teclado y el movimiento</td></tr>
+            <tr><td>La caja de configuración</td><td>Las cuatro rutas de textura y los dos colores</td><td>Los colores empiezan valiendo <code>−1</code> a propósito</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="concepto">
+        <span class="k">La pregunta trampa del −1</span>
+        <p>¿Por qué los colores no empiezan en cero? Porque <b>el negro es un color legítimo y vale
+        cero</b>. Si el valor inicial fuera cero, un archivo que se olvidara de declarar el color de
+        suelo pasaría la comprobación como si hubiera pedido negro. Con <code>−1</code>, que no
+        corresponde a ningún color posible, se distingue «no declarado» de «declarado negro». Es un
+        detalle pequeño que demuestra cuidado.</p>
+      </div>
+    </section>
+
+    <section id="validacion">
+      <div class="sec-head">
+        <span class="eyebrow">Robustez</span>
+        <h2>Qué se comprueba</h2>
+      </div>
+      <p>Buena parte de la nota de un proyecto de 42 no está en que funcione, sino en que
+      <em>no reviente</em> con entradas malas. El evaluador va a probar archivos rotos a propósito.
+      El proyecto incluye diez preparados, uno por cada forma de fallar.</p>
+
+      <div class="scroller">
+        <table>
+          <thead><tr><th>Archivo de prueba</th><th>Qué le pasa</th><th>Por qué es un problema</th></tr></thead>
+          <tbody>
+            <tr><td><code>missing_texture</code></td><td>Falta una de las cuatro texturas</td><td>Habría paredes que no se sabría cómo pintar</td></tr>
+            <tr><td><code>duplicate_element</code></td><td>Un elemento declarado dos veces</td><td>Ambigüedad: no está definido cuál debería ganar</td></tr>
+            <tr><td><code>bad_texture_path</code></td><td>La ruta apunta a un archivo inexistente</td><td>Se detecta al leer, antes de abrir la ventana</td></tr>
+            <tr><td><code>bad_color</code></td><td>Un número fuera de 0–255 o mal escrito</td><td>Produciría un color imposible</td></tr>
+            <tr><td><code>no_map</code></td><td>Configuración sin laberinto detrás</td><td>No hay nada que dibujar</td></tr>
+            <tr><td><code>bad_char</code></td><td>Una letra que no es <code>0 1 N S E W</code></td><td>El motor no sabría si es pared o suelo</td></tr>
+            <tr><td><code>no_player</code></td><td>Ningún punto de partida</td><td>No se sabe desde dónde mirar</td></tr>
+            <tr><td><code>two_players</code></td><td>Dos puntos de partida</td><td>No se sabe cuál usar</td></tr>
+            <tr><td><code>open_map</code></td><td>Un hueco que da al exterior</td><td><b>El más grave.</b> Ver explicación abajo</td></tr>
+            <tr><td><code>empty_line_in_map</code></td><td>Una línea en blanco parte el mapa</td><td>El laberinto debe ser un bloque continuo</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Por qué el mapa cerrado es lo más importante</h3>
+      <p>Los otros nueve son cuestión de coherencia. Este es cuestión de seguridad.</p>
+
+      <p>El bucle del DDA solo se detiene cuando encuentra una casilla que no es suelo. Si el
+      laberinto tuviera una abertura al exterior, un rayo podría escaparse por ella y seguir
+      avanzando sin encontrar nunca una pared.</p>
+
+      <p>Contra eso el programa tiene <strong>dos barreras independientes</strong>. Merece la pena
+      aprenderse las dos y saber cuál hace qué, porque es exactamente lo que distingue a quien ha
+      leído su propio código de quien repite lo que suele contarse.</p>
+
+      <div class="concepto">
+        <span class="k">Barrera 1 — validar el mapa antes de abrir la ventana</span>
+        <p>Si el mapa no está cerrado, el programa imprime el error y termina. Nunca se lanza un solo
+        rayo. <b>Esta es la barrera que de verdad resuelve el problema.</b></p>
+        <p>No se usa un algoritmo de relleno como el bote de pintura de un editor de imágenes. Se
+        recorre cada casilla transitable y se comprueban dos condiciones: que no esté tocando el
+        borde de la cuadrícula, y que ninguno de sus cuatro vecinos —arriba, abajo, izquierda,
+        derecha— sea un espacio en blanco. Si alguna falla, el mapa está abierto.</p>
+      </div>
+
+      <div class="concepto">
+        <span class="k">Barrera 2 — el DDA mira los límites antes de mirar el mapa</span>
+        <p>Dentro del bucle, antes de consultar la casilla, se comprueba si las coordenadas se han
+        salido de la cuadrícula. Si se han salido, se cuenta como impacto y el bucle termina; y
+        <b>solo si no se han salido</b> se lee el mapa. Ese «solo si» es literal en el código: es un
+        <code>if</code> seguido de un <code>else if</code>, no dos <code>if</code> sueltos.</p>
+        <pre><code>if (fuera de la cuadrícula)
+    hit = 1;                  ← termina, y NO llega a leer el mapa
+else if (map[y][x] != '0')
+    hit = 1;                  ← aquí solo se llega estando dentro</code></pre>
+      </div>
+
+      <div class="concepto aviso">
+        <span class="k">Ojo con la respuesta de manual</span>
+        <p>Se repite mucho que un mapa abierto haría que el programa «lea memoria que no le
+        pertenece». <b>En este código eso no es cierto</b>, precisamente por el <code>else if</code>
+        de arriba: la lectura del mapa se salta cuando el índice está fuera. Un mapa abierto daría un
+        rayo que sale del laberinto y un bucle que termina al pisar el borde exterior —una pared
+        fantasma en pantalla—, no una corrupción de memoria.<br><br>
+        Decirlo con precisión suma puntos. Decir lo otro es un fallo que un evaluador atento
+        descubre sin más que abrir el archivo contigo delante.</p>
+      </div>
+
+      <div class="concepto">
+        <span class="k">Por qué mirar solo los cuatro vecinos es suficiente</span>
+        <p>La pregunta razonable es: si solo compruebo arriba, abajo, izquierda y derecha, ¿no podría
+        escaparse un rayo <b>en diagonal</b>, por la esquina entre dos paredes?</p>
+        <p>No, y la razón es que <b>el DDA nunca avanza en diagonal</b>. Cada vuelta del bucle mueve
+        el rayo una casilla en un solo eje: o en X, o en Y, nunca en los dos a la vez. Así que desde
+        una casilla de suelo el rayo solo puede llegar a uno de sus cuatro vecinos ortogonales —y la
+        validación garantiza que ninguno de esos cuatro es un hueco ni está fuera del mapa. Por
+        inducción, el rayo nunca sale.</p>
+        <p><b>Consecuencia práctica:</b> un hueco en diagonal no es una fuga. El rayo que apunta a
+        esa esquina se para en una de las dos paredes que la forman.</p>
+      </div>
+
+      <h3>El formato del mensaje</h3>
+      <p>Todos los errores siguen la misma forma, exigida por el enunciado: la palabra
+      <code>Error</code>, un salto de línea, y después una descripción concreta. Y siempre por el
+      canal de errores, no por el de salida normal, para que se pueda separar uno del otro.</p>
+
+      <pre><code>$ ./cub3D maps/bad/no_player.cub
+Error
+map must contain exactly one player</code></pre>
+    </section>
+
+    <section id="memoria">
+      <div class="sec-head">
+        <span class="eyebrow">Robustez</span>
+        <h2>Memoria</h2>
+      </div>
+      <p>En C la memoria se pide a mano y se devuelve a mano. Si un programa pide y no devuelve, deja
+      una <em>fuga</em>. En 42 una sola fuga puede costar el proyecto, así que conviene tener muy
+      clara la estrategia.</p>
+
+      <p>La del proyecto se resume en una frase: <strong>una sola función sabe liberarlo todo, y se
+      llama desde los dos únicos puntos por los que el programa puede terminar</strong>.</p>
+
+      <div class="cards">
+        <div class="card">
+          <h4>Salida por error</h4>
+          <p>Cualquier fallo, en cualquier fase, pasa por la misma función: imprime el mensaje, libera
+          todo y sale con código de error.</p>
+        </div>
+        <div class="card">
+          <h4>Salida normal</h4>
+          <p>Al pulsar <code>ESC</code> o cerrar la ventana se llama a la misma liberación y se sale
+          limpiamente.</p>
+        </div>
+      </div>
+
+      <p>Lo interesante es que esa función funciona <em>en cualquier momento</em> del arranque, incluso
+      si el error ocurre antes de que se haya reservado casi nada. Eso se consigue con dos
+      decisiones:</p>
+
+      <ul>
+        <li><strong>Poner todo a cero al empezar.</strong> Lo que no se ha rellenado vale cero, y cero
+        significa «aquí no hay nada».</li>
+        <li><strong>Comprobar antes de liberar.</strong> Cada paso mira si hay algo que devolver antes
+        de intentarlo. Devolver algo que no se pidió es un error grave.</li>
+      </ul>
+
+      <div class="concepto">
+        <span class="k">El detalle más fino de esta sección</span>
+        <p>El texto del archivo se libera <b>en cuanto el mapa está copiado</b>, no al final del
+        programa. Y justo después se marca esa casilla como vacía. Así, si un error posterior dispara
+        la liberación general, no se intentará devolver dos veces la misma memoria —un fallo llamado
+        <em>doble liberación</em> que suele acabar en cierre violento del programa. Mencionar esto
+        demuestra que entiendes el ciclo de vida de la memoria, no solo que existe.</p>
+      </div>
+
+      <p>La comprobación se hizo con la herramienta <code>leaks</code> de macOS, que informa de la
+      memoria no devuelta al terminar. El resultado en los caminos de error es cero fugas.</p>
+    </section>
+
+    <section id="portabilidad">
+      <div class="sec-head">
+        <span class="eyebrow">Robustez</span>
+        <h2>Los dos sistemas</h2>
+      </div>
+      <p>El mismo código funciona en macOS y en Linux, y eso importa porque los ordenadores del campus
+      llevan Linux mientras que el desarrollo se hizo en Mac. Hay tres diferencias y ninguna
+      ensucia la lógica del motor.</p>
+
+      <div class="scroller">
+        <table>
+          <thead><tr><th>Diferencia</th><th>macOS</th><th>Linux</th><th>Cómo se resuelve</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Biblioteca gráfica</td><td>Versión para Mac</td><td>Versión para X11</td>
+              <td>El compilador detecta el sistema y elige la carpeta correcta</td>
+            </tr>
+            <tr>
+              <td>Códigos de tecla</td><td><code>W</code> es 13</td><td><code>W</code> es 119</td>
+              <td>Dos tablas de números en el archivo de cabecera</td>
+            </tr>
+            <tr>
+              <td>Cierre de la pantalla</td><td>No hace falta</td><td>Hay que cerrarla y liberarla</td>
+              <td>Dos archivos separados; solo se compila el que toca</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="concepto">
+        <span class="k">Una decisión de diseño defendible</span>
+        <p>La tercera diferencia podría haberse resuelto con una condición dentro del propio código.
+        En su lugar hay <b>dos archivos completos, uno por sistema</b>, y es el compilador quien elige
+        cuál entra. ¿Por qué? Porque así el código del motor queda limpio de condiciones de
+        plataforma: lees <code>destroy_linux.c</code> y ves solo lo de Linux, sin ramas. Las únicas
+        condiciones de sistema que quedan están en la cabecera, para los códigos de tecla, donde son
+        inevitables.</p>
+      </div>
+
+      <p class="note"><strong>Si defiendes en Linux</strong>, compila y prueba allí antes. Hace falta
+      instalar las bibliotecas de X11 una vez:
+      <code>sudo apt install build-essential xorg libxext-dev libbsd-dev</code>. Después,
+      <code>make</code> y a correr. Descubrir un problema de compilación delante del evaluador es
+      evitable.</p>
+    </section>
+
+    <section id="guion">
+      <div class="sec-head">
+        <span class="eyebrow">Defensa</span>
+        <h2>Guion de dos minutos</h2>
+      </div>
+      <p>Casi todas las defensas empiezan igual: «cuéntame tu proyecto». Tener esto preparado y
+      dicho con soltura marca el tono de todo lo que viene después. Es la versión hablada de todo lo
+      anterior, en orden.</p>
+
+      <div class="concepto">
+        <span class="k">Para decir en voz alta</span>
+        <p>«cub3D dibuja un laberinto en primera persona. El laberinto no es un modelo
+        tridimensional: es una cuadrícula de unos y ceros en un archivo de texto. La sensación de
+        profundidad se consigue con <b>ray casting</b>.<br><br>
+        Por cada una de las 1024 columnas de la pantalla lanzo un rayo desde el jugador y mido a qué
+        distancia está la primera pared. Cuanto más cerca, más alta dibujo la barra de esa columna.
+        Como las columnas están pegadas, el conjunto se ve como una pared continua.<br><br>
+        Para medir uso el algoritmo <b>DDA</b>, que en vez de avanzar a pasitos salta directamente de
+        frontera a frontera de la cuadrícula. Así visito exactamente las casillas que el rayo
+        atraviesa, sin colarme por las esquinas y sin comprobaciones de más.<br><br>
+        La distancia que uso es la <b>perpendicular</b>, no la que hay en línea recta, porque esa
+        última curva las paredes: es el efecto ojo de pez. Lo bueno es que la perpendicular ya me
+        sale del propio DDA restando una constante, sin ningún coseno.<br><br>
+        Con la distancia calculo la altura, y con el punto exacto del impacto elijo qué franja de la
+        textura pintar. La cara golpeada decide cuál de las cuatro imágenes uso.<br><br>
+        Todo se dibuja en una imagen en memoria y se vuelca a la ventana de una vez, para que no
+        parpadee. Y antes de nada valido el archivo de escena entero: texturas, colores, un solo
+        jugador y sobre todo que el mapa esté cerrado, porque si no un rayo podría escaparse y no
+        chocar nunca. Aun así el DDA comprueba los límites antes de leer el mapa, así que hay dos
+        barreras y no una.»</p>
+      </div>
+
+      <p>Dura aproximadamente noventa segundos a ritmo normal. Cubre las cinco cosas que un evaluador
+      espera oír: la técnica, el algoritmo, la corrección del ojo de pez, el doble búfer y la
+      validación. Si te interrumpe a la mitad para preguntar, mejor: significa que ha encontrado algo
+      que le interesa.</p>
+    </section>
+
+    <section id="preguntas">
+      <div class="sec-head">
+        <span class="eyebrow">Defensa</span>
+        <h2>Banco de preguntas</h2>
+      </div>
+      <p>Intenta responder <em>antes</em> de desplegar. Si lees la respuesta directamente, tendrás la
+      sensación de saberlo y no será cierto.</p>
+
+      <div class="qa">
+        <details>
+          <summary>¿Por qué lanzas un rayo por columna y no uno por píxel?</summary>
+          <div class="qa-body">
+            <p>Porque en este motor todas las paredes son verticales y de la misma altura. Eso hace
+            que todos los píxeles de una misma columna correspondan a la misma pared y a la misma
+            distancia. Un rayo por columna basta: los 768 píxeles de esa columna se deducen del
+            mismo cálculo.</p>
+            <p>Es también la razón de que la técnica fuera viable en 1992: 1024 rayos por imagen en
+            vez de 786 000.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>¿Qué pasaría si avanzaras el rayo a pasos fijos pequeños en vez de usar DDA?</summary>
+          <div class="qa-body">
+            <p>Dos problemas. Si el paso es grande, el rayo puede atravesar la esquina de una pared
+            sin que ninguna comprobación caiga dentro de ella, y esa pared no se dibujaría. Si el
+            paso es pequeño, se hacen miles de comprobaciones redundantes dentro de la misma casilla.</p>
+            <p>El DDA elimina ambos: cada salto cae exactamente sobre una frontera, así que no se
+            salta ninguna casilla y no se comprueba ninguna dos veces.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Explícame qué son delta y side, con tus palabras.</summary>
+          <div class="qa-body">
+            <p><strong>Delta</strong> es cuánto recorre el rayo al cruzar una franja completa de la
+            cuadrícula. Se calcula una vez al principio y no cambia en todo el recorrido.</p>
+            <p><strong>Side</strong> es cuánto le falta al rayo para llegar a la siguiente línea. Este
+            sí cambia: cada vez que se cruza una, se le suma el delta correspondiente.</p>
+            <p>Hay uno de cada por eje. El bucle compara los dos <em>side</em> y salta siempre por el
+            menor, que es el que corresponde a la frontera más cercana.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>¿Por qué restas un delta al calcular la distancia final?</summary>
+          <div class="qa-body">
+            <p>Porque cuando detecto el choque ya había sumado el delta. En ese momento
+            <code>side</code> apunta a la línea <em>siguiente</em> a la pared, no a la pared misma.
+            Restar el delta deshace ese último avance y deja la distancia hasta el punto exacto del
+            impacto.</p>
+            <p>Lo elegante es que esa distancia es justo la perpendicular, la que corrige el ojo de
+            pez. Sale gratis, sin raíces cuadradas ni cosenos.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>¿Qué es el efecto ojo de pez y cómo lo corriges?</summary>
+          <div class="qa-body">
+            <p>Es la curvatura que aparece si mido la distancia en línea recta del jugador al punto de
+            impacto. Los puntos de una pared que quedan a los lados están más lejos que el que tengo
+            enfrente, así que sus columnas salen más bajas y la pared se ve abombada.</p>
+            <p>La corrección es medir la distancia perpendicular al plano de la cámara. Pero la
+            respuesta buena es que <em>no lo corrijo después</em>: la distancia que el DDA me da de
+            forma natural ya es la perpendicular, así que nunca llego a producir el efecto.</p>
+            <p>En mi mapa de prueba, para el rayo del borde la diferencia es 1,80 frente a 1,50, que
+            en pantalla son 85 píxeles de altura, casi un 20 %.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>¿Por qué el plano de cámara mide 0,66?</summary>
+          <div class="qa-body">
+            <p>Porque es <strong>la mitad de la relación de aspecto de la ventana</strong>. Con
+            1024 × 768 eso es <code>(4/3) ÷ 2 = 0,667</code>, y ese es el valor que hace que un cubo
+            del mundo se vea cuadrado en pantalla en vez de achatado o estirado.</p>
+            <p>El campo de visión que sale de ahí, <code>2 × atan(0,66) = 66,85°</code>, es
+            consecuencia, no causa. Que además resulte cómodo de mirar es una feliz coincidencia.</p>
+            <p>Y hay una implicación importante: <b>está atado a la resolución</b>. Si cambiara la
+            ventana a 16:9 tendría que subirlo a 0,889, porque si no la imagen saldría estirada.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Si un rayo va hacia el sur, ¿qué textura le corresponde?</summary>
+          <div class="qa-body">
+            <p>La del <strong>norte</strong>. Es contraintuitivo pero tiene lógica: para verle la cara
+            norte a un muro tengo que estar al norte de él y estar mirando hacia el sur.</p>
+            <p>Por eso en el código la condición «el rayo se desplaza hacia abajo» selecciona la
+            textura <code>NO</code>. Es un sitio donde es fácil equivocarse y el error resultante es
+            sutil: el mapa se ve bien, pero las caras llevan la imagen cambiada.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>¿Por qué el mapa tiene que estar cerrado? ¿Qué pasa si no lo está?</summary>
+          <div class="qa-body">
+            <p>El bucle del DDA solo se detiene al encontrar algo que no sea suelo. Con una abertura,
+            un rayo puede salir del laberinto y seguir avanzando sin chocar nunca con nada dentro del
+            mapa. Por eso valido el cierre antes de abrir siquiera la ventana: si el mapa está
+            abierto, el programa no arranca.</p>
+            <p>La comprobación es: para cada casilla de suelo, que no esté en el borde y que ninguno
+            de sus cuatro vecinos sea un espacio en blanco.</p>
+            <p><b>Y hay una segunda barrera:</b> dentro del DDA compruebo los límites <em>antes</em>
+            de leer el mapa, con un <code>if</code> y un <code>else if</code>. Si el índice se sale,
+            cuento impacto y salgo del bucle sin llegar a acceder al array.</p>
+            <p>Digo esto porque lo que suele contarse —que un mapa abierto provoca una lectura de
+            memoria ajena— <b>en mi código no pasa</b>: ese <code>else if</code> lo impide. Lo que
+            pasaría es que el rayo saldría y el bucle terminaría en el borde exterior.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>¿Y si el hueco está en diagonal? ¿No se escapa un rayo por la esquina?</summary>
+          <div class="qa-body">
+            <p>No, y es la mejor pregunta que te pueden hacer sobre la validación, porque a primera
+            vista parece un agujero: si solo compruebo los cuatro vecinos ortogonales, ¿qué impide
+            que un rayo se cuele por la esquina entre dos paredes?</p>
+            <p>Lo impide que <strong>el DDA nunca avanza en diagonal</strong>. Cada vuelta del bucle
+            mueve el rayo una casilla en un solo eje —o en X, o en Y— porque la condición
+            <code>side_x &lt; side_y</code> elige uno de los dos, nunca los dos. Así que desde una
+            casilla de suelo el rayo solo puede llegar a un vecino ortogonal, y la validación ya
+            garantiza que esos cuatro son transitables o pared, nunca hueco ni exterior. Por
+            inducción, el rayo no puede salir jamás.</p>
+            <p><b>¿Y justo en la esquina exacta, cuando las dos distancias empatan?</b> La comparación
+            es estricta, así que un empate cae en la rama <code>else</code> y el rayo avanza en Y. En
+            cualquiera de los dos casos aterriza sobre una de las dos paredes que forman la esquina.
+            El empate no es un caso especial, se resuelve solo.</p>
+            <p>Lo he comprobado a lo bruto además de razonarlo: reproduciendo el bucle del DDA y
+            lanzando rayos desde todas las casillas de suelo, en 10 posiciones y 1 000 ángulos cada
+            una, no se escapa <b>ni uno</b>. Son 1 970 000 rayos en el mapa del subject y 80 000 en el
+            simple, <b>0 fugas</b>. El mismo experimento sobre un mapa abierto a propósito da
+            <b>2 383 fugas</b>. La validación es exactamente lo que separa un caso del otro.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>¿Por qué no usas un relleno por inundación para comprobar el cierre?</summary>
+          <div class="qa-body">
+            <p>Porque no hace falta. El relleno sirve para saber qué zonas están conectadas, y mi
+            problema es más simple: quiero garantizar que ningún rayo pueda salir.</p>
+            <p>Si toda casilla de suelo tiene sus cuatro lados tapados, ningún rayo puede escaparse,
+            sea cual sea la forma del laberinto. La comprobación de vecinos es suficiente y más
+            sencilla de leer que un relleno recursivo, que además consumiría pila.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>¿Qué es el doble búfer y por qué lo usas?</summary>
+          <div class="qa-body">
+            <p>Consiste en pintar la imagen completa en memoria y volcarla a la ventana de una sola
+            vez, en lugar de dibujar directamente sobre la ventana.</p>
+            <p>Si dibujara directo, el ojo vería el barrido de las columnas de izquierda a derecha
+            como un parpadeo, y en cada instante habría media imagen vieja y media nueva en pantalla.
+            Con el doble búfer cada fotograma aparece entero y de golpe.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>¿Por qué las teclas no mueven al jugador directamente?</summary>
+          <div class="qa-body">
+            <p>Porque al pulsar solo anoto «esta tecla está pulsada» en una casilla de memoria; el
+            movimiento lo aplica el bucle de dibujo en cada fotograma.</p>
+            <p>Si moviera en el evento de teclado, la velocidad dependería del ritmo de repetición del
+            sistema operativo, con el tirón inicial típico, y no podría combinar teclas: avanzar y
+            girar a la vez sería imposible. Separándolo, el movimiento es continuo, suave y
+            combinable.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>¿Cómo evitas atravesar las paredes?</summary>
+          <div class="qa-body">
+            <p>Antes de aplicar un movimiento compruebo si la casilla de destino es suelo. Si no lo
+            es, ese movimiento no se aplica.</p>
+            <p>El detalle interesante es que compruebo <strong>cada eje por separado</strong>. Si voy
+            en diagonal contra una pared, el eje bloqueado se descarta pero el otro sí se aplica, así
+            que en vez de quedarme clavado me deslizo a lo largo del muro. Es lo que se espera de un
+            juego.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>¿Por qué los colores empiezan valiendo −1 y no 0?</summary>
+          <div class="qa-body">
+            <p>Porque el negro es un color válido y vale cero. Si el valor inicial fuera cero, un
+            archivo que se olvidara de declarar el color de suelo pasaría la validación como si
+            hubiera pedido negro.</p>
+            <p>Con <code>−1</code>, que no corresponde a ningún color posible, puedo distinguir «no
+            declarado» de «declarado negro» y avisar del error.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>¿Cómo garantizas que no hay fugas de memoria?</summary>
+          <div class="qa-body">
+            <p>Con una sola función que sabe liberarlo todo, llamada desde los dos únicos puntos por
+            los que el programa puede terminar: el camino de error y el cierre normal.</p>
+            <p>Funciona en cualquier momento del arranque porque pongo toda la estructura a cero antes
+            de nada y cada paso comprueba si hay algo que liberar. Además, el texto del archivo lo
+            libero en cuanto el mapa está copiado y marco esa casilla como vacía, para que un error
+            posterior no intente liberarlo dos veces.</p>
+            <p>Lo verifiqué con la herramienta <code>leaks</code>: cero fugas en los caminos de error.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>¿Por qué tienes tantos archivos tan pequeños?</summary>
+          <div class="qa-body">
+            <p>Por la Norminette: máximo 25 líneas por función y 5 funciones por archivo. El troceado
+            no es una preferencia estética, es una restricción del curso.</p>
+            <p>Dicho eso, el agrupamiento sí es decisión mía: separé lectura del archivo, motor
+            gráfico y utilidades en tres carpetas, de modo que cada archivo tenga una responsabilidad
+            reconocible por su nombre.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>¿Qué pasa si me pego mucho a una pared?</summary>
+          <div class="qa-body">
+            <p>La altura calculada supera la de la pantalla; en mi mapa de prueba llega a 1013 píxeles
+            para una pantalla de 768. Recorto el dibujo a lo que cabe.</p>
+            <p>Lo importante es que <strong>no recalculo el paso de la textura</strong> con la altura
+            recortada. Si lo hiciera, la imagen se comprimiría para caber y la pared parecería
+            encogerse al acercarme. Recortando, veo un trozo ampliado, que es lo correcto.</p>
+            <p>También protejo la distancia contra el valor cero, porque dividir por cero daría un
+            resultado inválido.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>¿Por qué la posición del jugador lleva decimales?</summary>
+          <div class="qa-body">
+            <p>Porque si solo pudiera estar en números enteros, se movería a saltos de casilla
+            completa, como en un juego de tablero, y no podría girar suavemente.</p>
+            <p>Arranca en el centro de su casilla, que es <code>4,5</code> y no <code>4</code>, para no
+            quedar pegado a una pared en el primer fotograma. La parte entera dice en qué casilla
+            está; la decimal, en qué punto de ella.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>¿Qué diferencia hay entre tu código en Mac y en Linux?</summary>
+          <div class="qa-body">
+            <p>Tres cosas: la biblioteca gráfica que se enlaza, los números que identifican cada tecla,
+            y que Linux necesita cerrar explícitamente la conexión con la pantalla mientras que Mac no.</p>
+            <p>Las dos primeras las resuelve el compilador y una tabla en la cabecera. La tercera está
+            en dos archivos separados, uno por sistema, y solo se compila el que corresponde. Lo hice
+            así para que el código del motor quede libre de condiciones de plataforma.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="modificaciones">
+      <div class="sec-head">
+        <span class="eyebrow">Defensa</span>
+        <h2>Modificar en vivo</h2>
+      </div>
+      <p>Es habitual que el evaluador pida un cambio pequeño para comprobar que sabes dónde está cada
+      cosa. Estos son los que más se piden, con el archivo exacto y el efecto esperado.</p>
+
+      <div class="scroller">
+        <table>
+          <thead><tr><th>Petición</th><th>Dónde se toca</th><th>Qué pasa</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>«Cambia el campo de visión»</td>
+              <td><code>validate_map.c</code>, el valor <code>0.66</code> — aparece en <b>dos líneas seguidas</b></td>
+              <td>Subirlo ensancha la vista y estira los bordes; bajarlo estrecha. Hay que cambiar los dos</td>
+            </tr>
+            <tr>
+              <td>«Que se mueva más rápido»</td>
+              <td><code>cub3d.h</code>, la constante de velocidad de movimiento</td>
+              <td>Es cuántas casillas avanza por fotograma. Pasarse hace que atraviese paredes finas</td>
+            </tr>
+            <tr>
+              <td>«Que gire más rápido»</td>
+              <td><code>cub3d.h</code>, la constante de velocidad de giro</td>
+              <td>Está en radianes por fotograma</td>
+            </tr>
+            <tr>
+              <td>«Cambia la resolución»</td>
+              <td><code>cub3d.h</code>, ancho y alto de ventana</td>
+              <td>El ancho cambia el número de rayos, así que afecta al rendimiento. <b>Y si cambia la proporción, hay que reajustar el 0.66</b>: vale <code>(ancho ÷ alto) ÷ 2</code>. Pasar a 16:9 sin tocarlo estira la imagen un 35 %</td>
+            </tr>
+            <tr>
+              <td>«Cambia el color del suelo»</td>
+              <td>El archivo <code>.cub</code>, la línea <code>F</code></td>
+              <td><b>No requiere recompilar</b>, es dato de escena</td>
+            </tr>
+            <tr>
+              <td>«Añade una pared aquí»</td>
+              <td>El archivo <code>.cub</code>, poner un <code>1</code></td>
+              <td>Tampoco requiere recompilar</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="concepto">
+        <span class="k">La distinción que conviene señalar</span>
+        <p>Fíjate en que los dos últimos <b>no necesitan recompilar</b> y los demás sí. Esa
+        diferencia no es casual: lo que pertenece a la <em>escena</em> vive en el archivo de texto y
+        se puede cambiar sin tocar el programa; lo que pertenece al <em>motor</em> está en el código
+        y exige compilar de nuevo. Señalarlo por iniciativa propia demuestra que entiendes la
+        separación entre datos y programa.</p>
+      </div>
+
+      <p class="note">Tras cualquier cambio en el código: <code>make</code> y volver a lanzar. Si algo
+      se queda raro, <code>make re</code> recompila desde cero.</p>
+    </section>
+
+    <section id="limites">
+      <div class="sec-head">
+        <span class="eyebrow">Defensa</span>
+        <h2>Límites conocidos</h2>
+      </div>
+      <p>Que te pregunten qué <em>no</em> hace tu proyecto es una buena señal. Responder con soltura
+      y sin ponerte a la defensiva demuestra criterio; improvisar excusas, lo contrario.</p>
+
+      <div class="scroller">
+        <table>
+          <thead><tr><th>Lo que no hace</th><th>Por qué</th></tr></thead>
+          <tbody>
+            <tr><td>No hay minimapa, ni puertas, ni ratón, ni sprites</td><td>Son la parte opcional del enunciado. Está entregada solo la parte obligatoria, que es completa en sí misma</td></tr>
+            <tr><td>El suelo y el techo son colores planos, sin textura</td><td>El enunciado obligatorio pide exactamente eso: color, no imagen</td></tr>
+            <tr><td>Todas las paredes tienen la misma altura</td><td>Es una premisa de la técnica. Alturas variables exigirían un motor distinto</td></tr>
+            <tr><td>No hay iluminación ni sombras por distancia</td><td>No se pide. Podría añadirse oscureciendo el color según la distancia</td></tr>
+            <tr><td>La velocidad depende de la potencia del equipo</td><td>El movimiento va por fotograma, no por tiempo transcurrido. En un equipo más rápido se avanza más deprisa</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="concepto">
+        <span class="k">Cómo plantear el último punto</span>
+        <p>Ese es el más interesante de los cinco porque es una limitación real, no una decisión del
+        enunciado. Si sale, la respuesta honesta y buena es: «el movimiento se aplica por fotograma,
+        así que un equipo más rápido mueve más deprisa. Lo correcto sería medir el tiempo transcurrido
+        entre fotogramas y multiplicar la velocidad por él. No lo hice porque el enunciado no lo pide
+        y la biblioteca no da un reloj, pero sé que es la solución».<br><br>
+        Reconocer una limitación <em>y</em> saber cómo se arreglaría vale más que no tener ninguna.</p>
+      </div>
+    </section>
+
+    <section id="autoevaluacion">
+      <div class="sec-head">
+        <span class="eyebrow">Defensa</span>
+        <h2>Autoevaluación</h2>
+      </div>
+      <p>Si puedes responder a estas trece sin mirar, estás listo. Contesta en voz alta: pensar que lo
+      sabes y saber decirlo son cosas distintas, y en la defensa hay que decirlo.</p>
+
+      <div class="scroller">
+        <table>
+          <thead><tr><th></th><th>¿Sabes explicar…</th><th>Está en</th></tr></thead>
+          <tbody>
+            <tr><td class="num">1</td><td>Qué es cub3D en una sola frase</td><td>Qué es cub3D</td></tr>
+            <tr><td class="num">2</td><td>Por qué un rayo por columna y no por píxel</td><td>La intuición</td></tr>
+            <tr><td class="num">3</td><td>Qué son las dos flechas y para qué sirve cada una</td><td>Dirección y plano</td></tr>
+            <tr><td class="num">4</td><td>De dónde sale <em>realmente</em> el 0,66, y por qué está atado a la resolución</td><td>El campo de visión</td></tr>
+            <tr><td class="num">5</td><td>Qué son delta y side, sin mirar</td><td>El DDA</td></tr>
+            <tr><td class="num">6</td><td>La traza de las tres vueltas con sus números</td><td>Traza numérica</td></tr>
+            <tr><td class="num">7</td><td>Por qué se resta un delta al final</td><td>Traza numérica</td></tr>
+            <tr><td class="num">8</td><td>Qué es el ojo de pez y por qué aquí no aparece</td><td>El ojo de pez</td></tr>
+            <tr><td class="num">9</td><td>Por qué un rayo hacia el sur usa la textura norte</td><td>Elegir la textura</td></tr>
+            <tr><td class="num">10</td><td>Qué pasaría si el mapa no estuviera cerrado, y por qué <em>no</em> sería una lectura fuera de memoria</td><td>Qué se comprueba</td></tr>
+            <tr><td class="num">11</td><td>Por qué basta con mirar cuatro vecinos, aunque haya huecos en diagonal</td><td>Qué se comprueba</td></tr>
+            <tr><td class="num">12</td><td>Cómo garantizas que no hay fugas de memoria</td><td>Memoria</td></tr>
+            <tr><td class="num">13</td><td>Qué no hace tu proyecto y cómo se arreglaría</td><td>Límites conocidos</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="note"><strong>La víspera.</strong> Repasa solo tres cosas: el guion de dos minutos, la
+      traza numérica y los límites conocidos. Con eso cubres la apertura, la pregunta técnica más
+      probable y el cierre. Y compila el proyecto en el equipo donde vayas a defender, no en otro.</p>
+    </section>
+
+    <footer>
+      cub3D · proyecto del curriculum de 42 por gramos-l<br>
+      Todos los valores numéricos de esta guía están calculados sobre el código y los mapas reales del proyecto.
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- el mapa real de maps/simple.cub ---------- */
+  var MAP = ["111111", "100101", "101001", "110001", "111111"];
+  var MAP_W = 6, MAP_H = 5;
+
+  /* Colores del propio archivo: F 220,100,0 y C 100,150,220 */
+  var FLOOR = [220, 100, 0];
+  var CEIL  = [100, 150, 220];
+
+  /* Las cuatro texturas del proyecto. Orden: 0 = NO, 1 = SO, 2 = WE, 3 = EA. */
+  var MORTAR = [0x3B, 0x3B, 0x3B];
+  var TEX = [
+    { edge: [0x7B, 0x24, 0x1C], face: [0xB0, 0x3A, 0x2E] },
+    { edge: [0x1C, 0x3F, 0x7B], face: [0x2E, 0x6D, 0xB0] },
+    { edge: [0x1C, 0x7B, 0x3B], face: [0x2E, 0xB0, 0x5A] },
+    { edge: [0x8A, 0x6D, 0x1C], face: [0xC9, 0xA2, 0x27] }
+  ];
+
+  /* Reproduce exactamente el patrón de ladrillo de los .xpm 64x64 del proyecto. */
+  function brick(t, tx, ty) {
+    var ly = ty % 16;
+    var band = Math.floor(ty / 16);
+    var lx = (tx + (band % 2 ? 16 : 0)) % 32;
+    if (ly < 2 || lx < 2) return MORTAR;
+    if (ly < 5 || lx < 5) return TEX[t].edge;
+    return TEX[t].face;
+  }
+
+  var view = document.getElementById("view");
+  var mini = document.getElementById("minimap");
+  var angleOut = document.getElementById("angle");
+  var toggle = document.getElementById("toggle");
+  if (!view || !mini) return;
+
+  var vctx = view.getContext("2d");
+  var mctx = mini.getContext("2d");
+  var W = view.width, H = view.height;
+  var frame = vctx.createImageData(W, H);
+  var px = frame.data;
+
+  /* 'N' en (4,3) → centro de casilla, mirando al norte. */
+  var posX = 4.5, posY = 3.5;
+  var dirX = 0, dirY = -1;
+  var planeX = 0.66, planeY = 0;
+
+  function put(x, y, c) {
+    var i = (y * W + x) * 4;
+    px[i] = c[0]; px[i + 1] = c[1]; px[i + 2] = c[2]; px[i + 3] = 255;
+  }
+
+  function texIndex(side, rdx, rdy) {
+    if (side === 1) return rdy > 0 ? 0 : 1;
+    return rdx > 0 ? 2 : 3;
+  }
+
+  function castColumn(cameraX) {
+    var rdx = dirX + planeX * cameraX;
+    var rdy = dirY + planeY * cameraX;
+    var mapX = Math.floor(posX), mapY = Math.floor(posY);
+    var ddx = rdx === 0 ? 1e30 : Math.abs(1 / rdx);
+    var ddy = rdy === 0 ? 1e30 : Math.abs(1 / rdy);
+    var stepX, stepY, sdx, sdy;
+
+    if (rdx < 0) { stepX = -1; sdx = (posX - mapX) * ddx; }
+    else         { stepX =  1; sdx = (mapX + 1 - posX) * ddx; }
+    if (rdy < 0) { stepY = -1; sdy = (posY - mapY) * ddy; }
+    else         { stepY =  1; sdy = (mapY + 1 - posY) * ddy; }
+
+    var side = 0, hit = false, guard = 0;
+    while (!hit && guard++ < 64) {
+      if (sdx < sdy) { sdx += ddx; mapX += stepX; side = 0; }
+      else           { sdy += ddy; mapY += stepY; side = 1; }
+      if (mapX < 0 || mapX >= MAP_W || mapY < 0 || mapY >= MAP_H) hit = true;
+      else if (MAP[mapY][mapX] !== "0") hit = true;
+    }
+
+    var perp = side === 0 ? sdx - ddx : sdy - ddy;
+    if (perp < 1e-6) perp = 1e-6;
+    return { perp: perp, side: side, rdx: rdx, rdy: rdy };
+  }
+
+  function renderView() {
+    for (var x = 0; x < W; x++) {
+      var r = castColumn(2 * x / W - 1);
+      var lineH = Math.floor(H / r.perp);
+      var start = Math.floor(-lineH / 2 + H / 2);
+      var end = Math.floor(lineH / 2 + H / 2);
+      if (start < 0) start = 0;
+      if (end >= H) end = H - 1;
+
+      var wallX = r.side === 0 ? posY + r.perp * r.rdy : posX + r.perp * r.rdx;
+      wallX -= Math.floor(wallX);
+
+      var t = texIndex(r.side, r.rdx, r.rdy);
+      var texX = Math.floor(wallX * 64);
+      if ((r.side === 0 && r.rdx < 0) || (r.side === 1 && r.rdy > 0)) texX = 63 - texX;
+      if (texX < 0) texX = 0;
+      if (texX > 63) texX = 63;
+
+      var step = 64 / lineH;
+      var texPos = (start - H / 2 + lineH / 2) * step;
+
+      for (var y = 0; y < start; y++) put(x, y, CEIL);
+      for (var y2 = start; y2 <= end; y2++) {
+        var ty = Math.floor(texPos);
+        texPos += step;
+        if (ty < 0) ty = 0;
+        if (ty > 63) ty = 63;
+        put(x, y2, brick(t, texX, ty));
+      }
+      for (var y3 = end + 1; y3 < H; y3++) put(x, y3, FLOOR);
+    }
+    vctx.putImageData(frame, 0, 0);
+  }
+
+  function css(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  function renderMini() {
+    var cell = 20;
+    var ox = (mini.width - MAP_W * cell) / 2;
+    var oy = (mini.height - MAP_H * cell) / 2;
+
+    mctx.clearRect(0, 0, mini.width, mini.height);
+    var wall = css("--ink-2") || "#333";
+    var rule = css("--rule") || "#ccc";
+
+    for (var y = 0; y < MAP_H; y++) {
+      for (var x = 0; x < MAP_W; x++) {
+        if (MAP[y][x] === "1") {
+          mctx.fillStyle = wall;
+          mctx.fillRect(ox + x * cell, oy + y * cell, cell, cell);
+        }
+        mctx.strokeStyle = rule;
+        mctx.lineWidth = 1;
+        mctx.strokeRect(ox + x * cell + 0.5, oy + y * cell + 0.5, cell - 1, cell - 1);
+      }
+    }
+
+    mctx.strokeStyle = css("--accent-hot") || "#DC6400";
+    mctx.globalAlpha = 0.28;
+    mctx.lineWidth = 1;
+    for (var i = 0; i <= 12; i++) {
+      var r = castColumn(2 * (i / 12) - 1);
+      mctx.beginPath();
+      mctx.moveTo(ox + posX * cell, oy + posY * cell);
+      mctx.lineTo(ox + (posX + r.rdx * r.perp) * cell, oy + (posY + r.rdy * r.perp) * cell);
+      mctx.stroke();
+    }
+    mctx.globalAlpha = 1;
+
+    mctx.fillStyle = css("--accent-hot") || "#DC6400";
+    mctx.beginPath();
+    mctx.arc(ox + posX * cell, oy + posY * cell, 3.5, 0, Math.PI * 2);
+    mctx.fill();
+  }
+
+  function rotate(a) {
+    var od = dirX, op = planeX;
+    dirX = dirX * Math.cos(a) - dirY * Math.sin(a);
+    dirY = od * Math.sin(a) + dirY * Math.cos(a);
+    planeX = planeX * Math.cos(a) - planeY * Math.sin(a);
+    planeY = op * Math.sin(a) + planeY * Math.cos(a);
+  }
+
+  function draw() {
+    renderView();
+    renderMini();
+    if (angleOut) {
+      var deg = Math.round(((Math.atan2(dirX, -dirY) * 180 / Math.PI) + 360) % 360);
+      angleOut.textContent = deg + "°";
+    }
+  }
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var spinning = !reduced;
+  var dragging = false, lastX = 0, raf = null;
+
+  function loop() {
+    if (spinning && !dragging) rotate(0.0045);
+    draw();
+    raf = requestAnimationFrame(loop);
+  }
+
+  view.addEventListener("pointerdown", function (e) {
+    dragging = true;
+    lastX = e.clientX;
+    view.setPointerCapture(e.pointerId);
+  });
+  view.addEventListener("pointermove", function (e) {
+    if (!dragging) return;
+    rotate((e.clientX - lastX) * 0.006);
+    lastX = e.clientX;
+    if (reduced) draw();
+  });
+  view.addEventListener("pointerup", function (e) {
+    dragging = false;
+    view.releasePointerCapture(e.pointerId);
+  });
+
+  if (toggle) {
+    toggle.textContent = spinning ? "Pausar" : "Girar";
+    toggle.addEventListener("click", function () {
+      spinning = !spinning;
+      toggle.textContent = spinning ? "Pausar" : "Girar";
+      if (spinning && !raf) loop();
+    });
+  }
+
+  draw();
+  if (!reduced) loop();
+
+  /* ---------- navegación ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll("#nav a"));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+
+  links.forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var target = document.getElementById(a.getAttribute("href").slice(1));
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+      links.forEach(function (l) { l.classList.remove("active"); });
+      a.classList.add("active");
+    });
+  });
+
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      links.forEach(function (a) { a.classList.remove("active"); });
+      var a = byId[en.target.id];
+      if (a) a.classList.add("active");
+    });
+  }, { rootMargin: "-10% 0px -75% 0px" });
+
+  Object.keys(byId).forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) obs.observe(el);
+  });
+})();
+</script>
